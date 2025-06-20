@@ -6,7 +6,7 @@
 /*   By: rmhazres <rmhazres@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2025/05/06 11:22:37 by rmhazres      #+#    #+#                 */
-/*   Updated: 2025/06/19 22:02:27 by jbaetsen      ########   odam.nl         */
+/*   Updated: 2025/06/20 13:37:47 by jbaetsen      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,10 +34,10 @@ char	*ft_strndup_s(t_mshell *shell, const char *str, size_t n, t_mem_t type);
 char	*ft_strcpy(char *dst, const char *src);
 int		ft_strcmp(const char *str1, const char *str2);
 char	*ft_substr_s(t_mshell *shell, char const *s, unsigned b, size_t len);
-char	*ft_itoa_s(t_mshell *shell, int n, t_mem_t type);
-char	*ft_strjoin_s(char const *s1, char const *s2, t_mshell *sh, t_mem_t t);
 
-// list_utils.c
+// str_utils2.c
+char	*ft_strjoin_s(char const *s1, char const *s2, t_mshell *sh, t_mem_t t);
+char	*ft_itoa_s(t_mshell *shell, int n, t_mem_t type);
 
 // fds.c
 void	close_fds(int fd1, int fd2, int fd3);
