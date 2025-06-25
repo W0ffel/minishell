@@ -6,7 +6,7 @@
 /*   By: rmhazres <rmhazres@student.codam.nl>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/10 13:09:41 by rmhazres          #+#    #+#             */
-/*   Updated: 2025/06/24 18:46:28 by rmhazres         ###   ########.fr       */
+/*   Updated: 2025/06/25 12:47:35 by rmhazres         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -73,7 +73,7 @@ int	fork_heredoc(t_command *cmd, t_mshell *shell, int index)
 		return (0);
 	}
 	if (WIFEXITED(status) && WEXITSTATUS(status) == 130)
-		shell->exit_status = 130;
+		g_exit_status = 130;
 	return (1);
 }
 
@@ -81,9 +81,9 @@ static int	check_line(char *line, t_command *cmd)
 {
 	if (!line)
 	{
-		ft_putstr_fd("warning: heredoc delimited by EOF (wanted `", 2);
-		ft_putstr_fd(cmd->delimiter, 2);
-		ft_putstr_fd("`)\n", 2);
+		ft_putstr_fd("warning: heredoc delimited by EOF (wanted `", STDOUT_FILENO);
+		ft_putstr_fd(cmd->delimiter, STDOUT_FILENO);
+		ft_putstr_fd("`)\n", STDOUT_FILENO);
 		return (0);
 	}
 	return (1);
@@ -94,8 +94,11 @@ int	handle_heredoc(t_command *cmd, const char *filename)
 	int		fd;
 	char	*line;
 
-	signal(SIGINT, sigint_heredoc);
-	signal(SIGQUIT, SIG_IGN);
+	struct sigaction sa;
+	sa.sa_handler = sigint_heredoc;
+	sigemptyset(&sa.sa_mask);
+	sa.sa_flags = 0;
+	sigaction(SIGINT, &sa, NULL);
 	fd = open(filename, O_WRONLY | O_CREAT | O_TRUNC, 0644);
 	if (fd < 0)
 		return (perror("heredoc open fails"), 1);

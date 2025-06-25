@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        ::::::::            */
-/*   heredoc_signals.c                                  :+:    :+:            */
-/*                                                     +:+                    */
-/*   By: rmhazres <rmhazres@student.codam.nl>         +#+                     */
-/*                                                   +#+                      */
-/*   Created: 2025/06/15 15:39:53 by rmhazres      #+#    #+#                 */
-/*   Updated: 2025/06/19 22:04:25 by jbaetsen      ########   odam.nl         */
+/*                                                        :::      ::::::::   */
+/*   heredoc_signals.c                                  :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: rmhazres <rmhazres@student.codam.nl>       +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/06/15 15:39:53 by rmhazres          #+#    #+#             */
+/*   Updated: 2025/06/25 12:45:58 by rmhazres         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,6 @@
 void	sigint_heredoc(int sig)
 {
 	(void)sig;
-	write(1, "\n", 1);
+	write(STDIN_FILENO, "\n", 1);
 	exit(130);
 }

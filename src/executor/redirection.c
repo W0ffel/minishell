@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        ::::::::            */
-/*   redirection.c                                      :+:    :+:            */
-/*                                                     +:+                    */
-/*   By: rmhazres <rmhazres@student.codam.nl>         +#+                     */
-/*                                                   +#+                      */
-/*   Created: 2025/05/26 18:15:06 by rmhazres      #+#    #+#                 */
-/*   Updated: 2025/06/24 20:22:07 by jbaetsen      ########   odam.nl         */
+/*                                                        :::      ::::::::   */
+/*   redirection.c                                      :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: rmhazres <rmhazres@student.codam.nl>       +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/05/26 18:15:06 by rmhazres          #+#    #+#             */
+/*   Updated: 2025/06/25 11:18:55 by rmhazres         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,17 +56,13 @@ int	redir_out(t_command *cmd)
 		else
 			fd = open(node->file, O_CREAT | O_WRONLY | O_TRUNC, 0644);
 		if (fd < 0)
-		{
-			perror(node->file);
-			return (-1);
-		}
+			return (perror(node->file), -1);
 		if (!node->next)
 		{
 			if (dup2(fd, STDOUT_FILENO) == -1)
 			{
 				perror("dup2");
-				close(fd);
-				return (-1);
+				return (close(fd),-1);
 			}
 		}
 		close(fd);

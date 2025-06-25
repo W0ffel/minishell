@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        ::::::::            */
-/*   signals.h                                          :+:    :+:            */
-/*                                                     +:+                    */
-/*   By: rmhazres <rmhazres@student.codam.nl>         +#+                     */
-/*                                                   +#+                      */
-/*   Created: 2025/05/08 12:52:59 by jbaetsen      #+#    #+#                 */
-/*   Updated: 2025/06/19 21:59:37 by jbaetsen      ########   odam.nl         */
+/*                                                        :::      ::::::::   */
+/*   signals.h                                          :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: rmhazres <rmhazres@student.codam.nl>       +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/05/08 12:52:59 by jbaetsen          #+#    #+#             */
+/*   Updated: 2025/06/25 12:17:03 by rmhazres         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,8 +15,10 @@
 
 // includes
 # include <signal.h>
+extern volatile sig_atomic_t g_exit_status;
 
 //function prototypes
+void	handle_sigint(int sig);
 void	setup_signals(void);
 void	sigint_heredoc(int sig);
 

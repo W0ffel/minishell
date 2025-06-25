@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        ::::::::            */
-/*   parser_utils.c                                     :+:    :+:            */
-/*                                                     +:+                    */
-/*   By: rmhazres <rmhazres@student.codam.nl>         +#+                     */
-/*                                                   +#+                      */
-/*   Created: 2025/05/02 15:47:17 by jbaetsen      #+#    #+#                 */
-/*   Updated: 2025/06/24 18:18:09 by jbaetsen      ########   odam.nl         */
+/*                                                        :::      ::::::::   */
+/*   parser_utils.c                                     :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: rmhazres <rmhazres@student.codam.nl>       +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/05/02 15:47:17 by jbaetsen          #+#    #+#             */
+/*   Updated: 2025/06/25 11:07:25 by rmhazres         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -80,15 +80,15 @@ void	process_input(t_mshell *shell)
 	}
 	if (shell->tokens)
 	{
-		print_tokens(shell->tokens);
+	//	print_tokens(shell->tokens);
 		shell->commands = parser(shell);
 		if (!shell->commands)
 		{
 			ft_printf("no commands found\n");
 			return ;
 		}
-		else
-			print_commands(shell->commands);
+		// else
+		// 	print_commands(shell->commands);
 	}
 }
 
