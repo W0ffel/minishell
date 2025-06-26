@@ -6,7 +6,7 @@
 /*   By: rmhazres <rmhazres@student.codam.nl>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/03 14:20:30 by rmhazres          #+#    #+#             */
-/*   Updated: 2025/06/24 18:47:57 by rmhazres         ###   ########.fr       */
+/*   Updated: 2025/06/24 20:02:12 by rmhazres         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,16 +29,16 @@ int	env_add(t_mshell *shell, char *key, char *value)
 {
 	t_env	*new_node;
 
-    new_node = ft_malloc_s(shell ,sizeof(t_env), MEM_LONG);
-    if (!new_node)
-       return(EXIT_FAILURE);
-    new_node->key = key;
-    new_node->value = value;
-    new_node->next = NULL;
-    if (shell->env_list == NULL)
-    {
-        shell->env_list = new_node;
-        return (EXIT_SUCCESS);
+	new_node = ft_malloc_s(shell ,sizeof(t_env), MEM_LONG);
+	if (!new_node)
+		return(EXIT_FAILURE);
+	new_node->key = key;
+	new_node->value = value;
+	new_node->next = NULL;
+	if (shell->env_list == NULL)
+	{
+		shell->env_list = new_node;
+		return (EXIT_SUCCESS);
     }
 	if (get_env(shell->env_list, key))
 		set_env(shell->env_list, key, value);

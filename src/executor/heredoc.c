@@ -6,7 +6,7 @@
 /*   By: rmhazres <rmhazres@student.codam.nl>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/10 13:09:41 by rmhazres          #+#    #+#             */
-/*   Updated: 2025/06/25 12:47:35 by rmhazres         ###   ########.fr       */
+/*   Updated: 2025/06/25 14:56:16 by rmhazres         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,10 @@ int	prep_heredoc(t_mshell *shell)
 		if (cmd->is_heredoc)
 		{
 			if (fork_heredoc(cmd, shell, i) != 0)
+			{
+				shell->exit_status = g_exit_status;
 				return (1);
+			}
 		}
 		cmd = cmd->next;
 		i++;
@@ -94,11 +97,7 @@ int	handle_heredoc(t_command *cmd, const char *filename)
 	int		fd;
 	char	*line;
 
-	struct sigaction sa;
-	sa.sa_handler = sigint_heredoc;
-	sigemptyset(&sa.sa_mask);
-	sa.sa_flags = 0;
-	sigaction(SIGINT, &sa, NULL);
+	setup_heredoc_signals();
 	fd = open(filename, O_WRONLY | O_CREAT | O_TRUNC, 0644);
 	if (fd < 0)
 		return (perror("heredoc open fails"), 1);

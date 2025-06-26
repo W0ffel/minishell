@@ -6,18 +6,28 @@
 /*   By: rmhazres <rmhazres@student.codam.nl>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/10 11:21:26 by rmhazres          #+#    #+#             */
-/*   Updated: 2025/06/25 11:58:08 by rmhazres         ###   ########.fr       */
+/*   Updated: 2025/06/25 17:11:20 by rmhazres         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
+static	void print_signal_message(int sig)
+{
+	if(sig == SIGQUIT)
+		write(STDOUT_FILENO,"Quit: 3\n", 8);
+	else if (sig == SIGINT)
+		write(STDOUT_FILENO,"\n",1);
+		
+}
 static void	wait_for_pid(int amount, int pids[], t_mshell *shell)
 {
 	int	i;
 	int	status;
+	int sig;
 
 	i = 0;
+	sig =0;
 	status = -1;
 	shell->exit_status = 0;
 	while (i < amount)
@@ -25,10 +35,14 @@ static void	wait_for_pid(int amount, int pids[], t_mshell *shell)
 		waitpid(pids[i], &status, 0);
 		if (i == amount -1)
 		{
-			if (WEXITSTATUS(status))
+			if (WIFEXITED(status))
 				shell->exit_status = WEXITSTATUS(status);
 			else if (WIFSIGNALED(status))
-				shell->exit_status = 128 + WTERMSIG(status);
+			{
+				sig = WTERMSIG(status);
+				shell->exit_status = 128 + sig;
+				print_signal_message(sig);
+			}
 		}
 		i++;
 	}
@@ -57,17 +71,23 @@ static pid_t	run_child(t_command *cmd, t_exec_ctx ctx, t_mshell *shell)
 	{
 		signal(SIGINT, SIG_DFL);
 		signal(SIGQUIT, SIG_DFL);
+		if (handle_redir(cmd) < 0)
+			exit(1);
 		if (ctx.prev_fd != -1)
 			dup2(ctx.prev_fd, STDIN_FILENO);
 		if (cmd->next)
 			dup2(ctx.fds[1], STDOUT_FILENO);
 		close_fds(ctx.prev_fd, ctx.fds[0], ctx.fds[1]);
-		handle_redir(cmd);
 		if (is_builtin(cmd))
 			exit(run_builtin(cmd, shell));
 		else
-			check_exec(cmd, shell);
-		exit(0);
+			exit(check_exec(cmd, shell));
+	}else
+	{
+		close(ctx.fds[1]);
+		if (ctx.prev_fd != -1)
+		close(ctx.prev_fd);
+		ctx.prev_fd = ctx.fds[0];
 	}
 	return (pid);
 }

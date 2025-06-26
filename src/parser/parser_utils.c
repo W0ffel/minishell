@@ -6,7 +6,7 @@
 /*   By: rmhazres <rmhazres@student.codam.nl>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/02 15:47:17 by jbaetsen          #+#    #+#             */
-/*   Updated: 2025/06/25 11:07:25 by rmhazres         ###   ########.fr       */
+/*   Updated: 2025/06/25 17:12:28 by rmhazres         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -75,7 +75,6 @@ void	process_input(t_mshell *shell)
 	shell->tokens = lexer(shell);
 	if (!shell->tokens)
 	{
-		ft_printf("no tokens found\n");
 		return ;
 	}
 	if (shell->tokens)

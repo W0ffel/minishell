@@ -6,7 +6,7 @@
 /*   By: rmhazres <rmhazres@student.codam.nl>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/08 12:52:59 by jbaetsen          #+#    #+#             */
-/*   Updated: 2025/06/25 12:17:03 by rmhazres         ###   ########.fr       */
+/*   Updated: 2025/06/25 14:41:45 by rmhazres         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,5 +21,6 @@ extern volatile sig_atomic_t g_exit_status;
 void	handle_sigint(int sig);
 void	setup_signals(void);
 void	sigint_heredoc(int sig);
+void	setup_heredoc_signals(void);
 
 #endif
