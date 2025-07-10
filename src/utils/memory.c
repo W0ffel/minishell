@@ -6,11 +6,30 @@
 /*   By: rmhazres <rmhazres@student.codam.nl>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/06 14:10:03 by rmhazres          #+#    #+#             */
-/*   Updated: 2025/07/08 12:59:16 by rmhazres         ###   ########.fr       */
+/*   Updated: 2025/07/10 10:42:37 by rmhazres         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
+
+void	delete_all_heredoc_files(t_mshell *shell)
+{
+	t_command	*cmd;
+	t_redir		*redir;
+
+	cmd = shell->commands;
+	while (cmd)
+	{
+		redir = cmd->infile;
+		while (redir)
+		{
+			if (redir->type == REDIR_HEREDOC && redir->file)
+				unlink(redir->file);
+			redir = redir->next;
+		}
+		cmd = cmd->next;
+	}
+}
 
 void	free_arr(char **arr)
 {

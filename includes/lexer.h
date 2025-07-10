@@ -6,7 +6,7 @@
 /*   By: rmhazres <rmhazres@student.codam.nl>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/06 12:42:53 by jbaetsen          #+#    #+#             */
-/*   Updated: 2025/07/08 12:49:37 by rmhazres         ###   ########.fr       */
+/*   Updated: 2025/07/08 13:09:50 by rmhazres         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,7 +41,6 @@ t_lexstate	check_quote_state(t_lexstate state);
 
 // token_utils.c
 t_lexstate	add_token(t_mshell *shell, t_lexer *l, t_toktype type);
-void		print_tokens(t_token *tokens);
 void		free_tokens(t_token *tokens);
 const char	*token_type_to_string(t_toktype type);
 t_toktype	find_token_type(const char *buffer, t_lexstate state);

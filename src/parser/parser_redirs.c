@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        ::::::::            */
-/*   parser_redirs.c                                    :+:    :+:            */
-/*                                                     +:+                    */
-/*   By: rmhazres <rmhazres@student.codam.nl>         +#+                     */
-/*                                                   +#+                      */
-/*   Created: 2025/06/04 22:42:46 by jbaetsen      #+#    #+#                 */
-/*   Updated: 2025/06/19 21:33:25 by jbaetsen      ########   odam.nl         */
+/*                                                        :::      ::::::::   */
+/*   parser_redirs.c                                    :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: rmhazres <rmhazres@student.codam.nl>       +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/06/04 22:42:46 by jbaetsen          #+#    #+#             */
+/*   Updated: 2025/07/10 12:26:28 by rmhazres         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,10 +20,13 @@ void	add_infile(t_mshell *shell, t_command *cmd, char *file)
 
 	current = cmd->infile;
 	node = ft_malloc_s(shell, sizeof(t_redir), MEM_TEMP);
+	if (!node)
+		return ;
 	node->file = ft_strdup_s(shell, file, MEM_TEMP);
 	if (!node->file)
 		return ;
 	node->append = false;
+	node->type = REDIR_IN;
 	node->next = NULL;
 	if (!cmd->infile)
 		cmd->infile = node;
@@ -105,23 +108,5 @@ t_parser_state	parse_outfile(t_mshell *shell, t_parser *p)
 	else
 		return (PARSE_ERROR);
 	add_outfile(shell, p->current_cmd, file, p->current_cmd->append);
-	return (PARSE_DEFAULT);
-}
-
-t_parser_state	parse_heredoc(t_mshell *shell, t_parser *p)
-{
-	t_token	*current;
-
-	if (!p->current_cmd)
-	{
-		p->current_cmd = init_command(shell, p);
-		if (!p->current_cmd)
-			return (PARSE_ERROR);
-	}
-	current = p->current_token;
-	if (!current || (current->type != TOK_WORD && current->type != TOK_QUOTED))
-		return (PARSE_ERROR);
-	p->current_cmd->delimiter = ft_strdup_s(shell, current->content, MEM_TEMP);
-	p->current_cmd->is_heredoc = true;
 	return (PARSE_DEFAULT);
 }

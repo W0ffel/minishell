@@ -6,7 +6,7 @@
 /*   By: rmhazres <rmhazres@student.codam.nl>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/29 18:43:16 by rmhazres          #+#    #+#             */
-/*   Updated: 2025/07/07 12:30:25 by rmhazres         ###   ########.fr       */
+/*   Updated: 2025/07/10 10:46:18 by rmhazres         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,8 @@ void	exit_shell(t_mshell *shell, int exit_code, bool long_clean)
 {
 	if (shell->line)
 		free(shell->line);
+	if (shell->commands)
+		delete_all_heredoc_files(shell);
 	shell->line = NULL;
 	ft_free(shell, MEM_TEMP);
 	if (long_clean)

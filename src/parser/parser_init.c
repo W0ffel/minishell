@@ -6,7 +6,7 @@
 /*   By: rmhazres <rmhazres@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2025/06/13 17:40:49 by jbaetsen      #+#    #+#                 */
-/*   Updated: 2025/07/06 00:42:37 by jbaetsen      ########   odam.nl         */
+/*   Updated: 2025/07/11 00:09:04 by jbaetsen      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,6 +34,5 @@ void	init_parser(t_mshell *shell, t_parser *p)
 	p->state = PARSE_DEFAULT;
 	p->env = shell->env_list;
 	p->exit_value = ft_itoa_s(shell, shell->exit_status, MEM_LONG);
-	p->last_token_type = TOK_WORD;
 	p->last_arg = -1;
 }

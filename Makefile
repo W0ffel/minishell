@@ -1,12 +1,12 @@
 # **************************************************************************** #
 #                                                                              #
-#                                                         :::      ::::::::    #
-#    Makefile                                           :+:      :+:    :+:    #
-#                                                     +:+ +:+         +:+      #
-#    By: rmhazres <rmhazres@student.codam.nl>       +#+  +:+       +#+         #
-#                                                 +#+#+#+#+#+   +#+            #
-#    Created: 2025/05/01 14:17:31 by jbaetsen          #+#    #+#              #
-#    Updated: 2025/07/08 12:44:25 by rmhazres         ###   ########.fr        #
+#                                                         ::::::::             #
+#    Makefile                                           :+:    :+:             #
+#                                                      +:+                     #
+#    By: rmhazres <rmhazres@student.codam.nl>         +#+                      #
+#                                                    +#+                       #
+#    Created: 2025/05/01 14:17:31 by jbaetsen      #+#    #+#                  #
+#    Updated: 2025/07/10 22:19:52 by jbaetsen      ########   odam.nl          #
 #                                                                              #
 # **************************************************************************** #
 
@@ -44,60 +44,63 @@ LIBFT = ./libraries/libft.a
 # ===================== #
 #        Sources        #
 # ===================== #
-SRC_MAIN = 		$(SRC_DIR)/main.c \
+SRC_MAIN = 		src/main.c \
+				src/temp.c
 
-SRC_SIGNALS =	$(SRC_DIR)/signals/signals.c \
-				$(SRC_DIR)/signals/heredoc_signals.c
+SRC_SIGNALS =	src/signals/signals.c \
+				src/signals/heredoc_signals.c
 
-SRC_ENV =		$(SRC_DIR)/env/env_list.c \
-				$(SRC_DIR)/env/env_utils.c
+SRC_ENV =		src/env/env_list.c \
+				src/env/env_utils.c
 
-SRC_EXECUTOR =  $(SRC_DIR)/executor/exec_controls.c \
-				$(SRC_DIR)/executor/redirection.c \
-				$(SRC_DIR)/executor/exec.c\
-				$(SRC_DIR)/executor/exec_utils.c \
-				$(SRC_DIR)/executor/pipe.c\
-				$(SRC_DIR)/executor/heredoc.c
+SRC_EXECUTOR =  src/executor/exec_controls.c \
+				src/executor/redirection.c \
+				src/executor/exec.c\
+				src/executor/exec_utils.c \
+				src/executor/pipe.c \
+				src/executor/heredoc.c\
+				src/executor/prep_heredoc.c
 
-SRC_BUILTINS = 	$(SRC_DIR)/builtins/pwd.c \
-				$(SRC_DIR)/builtins/cd.c \
-				$(SRC_DIR)/builtins/echo.c \
-				$(SRC_DIR)/builtins/env.c \
-				$(SRC_DIR)/builtins/export.c \
-				$(SRC_DIR)/builtins/unset.c \
-				$(SRC_DIR)/builtins/exit.c \
-				$(SRC_DIR)/builtins/run_builtin.c\
+SRC_BUILTINS = 	src/builtins/pwd.c \
+				src/builtins/cd.c \
+				src/builtins/echo.c \
+				src/builtins/env.c \
+				src/builtins/export.c \
+				src/builtins/unset.c \
+				src/builtins/exit.c \
+				src/builtins/run_builtin.c\
 
-SRC_UTILS = 	$(SRC_DIR)/utils/shell_init.c \
-				$(SRC_DIR)/utils/str_utils.c \
-				$(SRC_DIR)/utils/str_two_utils.c \
-				$(SRC_DIR)/utils/args_utils.c \
-				$(SRC_DIR)/utils/memory.c \
-				$(SRC_DIR)/utils/fds.c\
-				$(SRC_DIR)/utils/shell_exit.c \
-				$(SRC_DIR)/utils/error.c
+SRC_UTILS = 	src/utils/shell_init.c \
+				src/utils/str_utils.c \
+				src/utils/str_two_utils.c \
+				src/utils/args_utils.c \
+				src/utils/memory.c \
+				src/utils/fds.c\
+				src/utils/shell_exit.c \
+				src/utils/error.c
 
-SRC_LEXER = 	$(SRC_DIR)/lexer/lexer_utils.c \
-				$(SRC_DIR)/lexer/lexer.c \
-				$(SRC_DIR)/lexer/state_handling.c \
-				$(SRC_DIR)/lexer/redir_state_utils.c \
-				$(SRC_DIR)/lexer/token_utils.c \
-				$(SRC_DIR)/lexer/env_state_utils.c \
-				$(SRC_DIR)/lexer/assign.c \
-				$(SRC_DIR)/lexer/validate.c \
-				$(SRC_DIR)/lexer/quotes_logic.c
+SRC_LEXER = 	src/lexer/lexer_utils.c \
+				src/lexer/lexer.c \
+				src/lexer/state_handling.c \
+				src/lexer/redir_state_utils.c \
+				src/lexer/token_utils.c \
+				src/lexer/env_state_utils.c \
+				src/lexer/assign.c \
+				src/lexer/validate.c \
+				src/lexer/quotes_logic.c
 
-SRC_PARSER = 	$(SRC_DIR)/parser/parser.c \
-				$(SRC_DIR)/parser/parser_utils.c \
-				$(SRC_DIR)/parser/parser_redirs.c \
-				$(SRC_DIR)/parser/parser_redir_utils.c \
-				$(SRC_DIR)/parser/parser_init.c \
-				$(SRC_DIR)/parser/parse_quotes.c
+SRC_PARSER = 	src/parser/parser.c \
+				src/parser/parser_utils.c \
+				src/parser/parser_redirs.c \
+				src/parser/parser_redir_utils.c \
+				src/parser/parser_init.c \
+				src/parser/parse_quotes.c \
+				src/parser/parse_heredoc.c
 
 SRC = 	$(SRC_MAIN) $(SRC_SIGNALS) $(SRC_ENV) $(SRC_BUILTINS) \
 		$(SRC_UTILS) $(SRC_LEXER) $(SRC_PARSER) $(SRC_EXECUTOR) \
 
-OBJ = $(patsubst $(SRC_DIR)/%.c, $(OBJ_DIR)/%.o, $(SRC))
+OBJ = $(patsubst src/%.c, $(OBJ_DIR)/%.o, $(SRC))
 
 # ===================== #
 #        Rules	        #
@@ -108,7 +111,7 @@ $(NAME): $(OBJ)
 	@$(CC) $(CFLAGS) $(OBJ) -o $(NAME) $(LIBFT_FLAGS) -lreadline
 	@echo $(GREEN)"Compiled $(NAME)"$(RESET)
 
-$(OBJ_DIR)/%.o: $(SRC_DIR)/%.c
+$(OBJ_DIR)/%.o: src/%.c
 	@mkdir -p $(@D)
 	@$(CC) $(CFLAGS) -c $< -o $@
 	@echo $(CYAN)"Compiling $<"$(RESET)

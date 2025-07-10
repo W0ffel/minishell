@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   export.c                                           :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: rmhazres <rmhazres@student.codam.nl>       +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/05/22 13:19:39 by rmhazres          #+#    #+#             */
-/*   Updated: 2025/07/02 14:25:17 by rmhazres         ###   ########.fr       */
+/*                                                        ::::::::            */
+/*   export.c                                           :+:    :+:            */
+/*                                                     +:+                    */
+/*   By: rmhazres <rmhazres@student.codam.nl>         +#+                     */
+/*                                                   +#+                      */
+/*   Created: 2025/05/22 13:19:39 by rmhazres      #+#    #+#                 */
+/*   Updated: 2025/07/09 16:12:36 by jbaetsen      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,9 +22,9 @@ static void	print_export(char *str)
 		*eq = '\0';
 		ft_putstr_fd("declare -x ", STDOUT_FILENO);
 		ft_putstr_fd(str, STDOUT_FILENO);
-		ft_putstr_fd("=\"", STDOUT_FILENO);
+		ft_putstr_fd("=\'", STDOUT_FILENO);
 		ft_putstr_fd(eq + 1, STDOUT_FILENO);
-		ft_putstr_fd("\"\n", STDOUT_FILENO);
+		ft_putstr_fd("\'\n", STDOUT_FILENO);
 		*eq = '=';
 	}
 	else

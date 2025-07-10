@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   lexer.c                                            :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: rmhazres <rmhazres@student.codam.nl>       +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/05/19 19:08:53 by jbaetsen          #+#    #+#             */
-/*   Updated: 2025/07/07 17:39:51 by rmhazres         ###   ########.fr       */
+/*                                                        ::::::::            */
+/*   lexer.c                                            :+:    :+:            */
+/*                                                     +:+                    */
+/*   By: rmhazres <rmhazres@student.codam.nl>         +#+                     */
+/*                                                   +#+                      */
+/*   Created: 2025/05/19 19:08:53 by jbaetsen      #+#    #+#                 */
+/*   Updated: 2025/07/09 17:25:01 by jbaetsen      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,6 +39,7 @@ void	init_lexer(t_mshell *shell, t_lexer *l)
 	l->tokens = NULL;
 	l->current_quote_id = 0;
 	l->in_dquote = false;
+	l->space = false;
 }
 
 int	process_line_loop(t_mshell *shell, t_lexer *l)
@@ -49,6 +50,16 @@ int	process_line_loop(t_mshell *shell, t_lexer *l)
 	while (l->input[l->index])
 	{
 		c = l->input[l->index];
+		if ((c == ' ' || c == '\t') && !l->in_dquote
+			&& (l->state == LEXER_DEFAULT || l->state == LEXER_ENV))
+		{
+			if (l->buffer && *l->buffer)
+				add_token(shell, l, find_token_type(l->buffer, l->state));
+			l->state = LEXER_DEFAULT;
+			l->space = true;
+			l->index++;
+			continue ;
+		}
 		l->state = handle_char(shell, l, c);
 		if (l->state == LEXER_ERROR)
 			return (0);

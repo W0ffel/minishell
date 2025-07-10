@@ -6,7 +6,7 @@
 /*   By: rmhazres <rmhazres@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2025/05/03 14:20:07 by rmhazres      #+#    #+#                 */
-/*   Updated: 2025/07/05 23:14:04 by jbaetsen      ########   odam.nl         */
+/*   Updated: 2025/07/11 00:08:43 by jbaetsen      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -85,7 +85,7 @@ t_parser_state	parse_token(t_mshell *shell, t_parser *p)
 	else if (tok == TOK_APPEND)
 	{
 		p->current_cmd->append = 1;
-		return (PARSE_APPEND);
+		return (parse_outfile(shell, p));
 	}
 	else if (tok == TOK_HEREDOC)
 		return (PARSE_HEREDOC);
@@ -116,7 +116,6 @@ t_command	*parser(t_mshell *shell)
 			p->state = parse_token(shell, p);
 		if (p->state == PARSE_ERROR)
 			return (NULL);
-		p->last_token_type = p->current_token->type;
 		p->current_token = p->current_token->next;
 	}
 	if (check_redir_state(p))

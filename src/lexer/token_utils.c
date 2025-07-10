@@ -6,7 +6,7 @@
 /*   By: rmhazres <rmhazres@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2025/05/20 16:36:46 by jbaetsen      #+#    #+#                 */
-/*   Updated: 2025/07/05 23:08:39 by jbaetsen      ########   odam.nl         */
+/*   Updated: 2025/07/11 01:08:35 by jbaetsen      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,6 +71,23 @@ void	free_tokens(t_token *tokens)
 	}
 }
 
+t_token	*new_token(t_mshell *shell, t_lexer *l, t_toktype type)
+{
+	t_token	*new;
+
+	new = ft_malloc_s(shell, sizeof(t_token), MEM_TEMP);
+	if (!new)
+		return (NULL);
+	new->content = ft_strdup_s(shell, l->buffer, MEM_TEMP);
+	if (!new->content)
+		return (NULL);
+	new->type = type;
+	new->quote_id = get_quote_id(l);
+	new->space_before = l->space;
+	new->next = NULL;
+	return (new);
+}
+
 t_lexstate	add_token(t_mshell *shell, t_lexer *l, t_toktype type)
 {
 	t_token	*new;
@@ -78,15 +95,11 @@ t_lexstate	add_token(t_mshell *shell, t_lexer *l, t_toktype type)
 
 	if (!l->buffer || !*l->buffer)
 		return (l->state);
-	new = ft_malloc_s(shell, sizeof(t_token), MEM_TEMP);
+	new = new_token(shell, l, type);
 	if (!new)
 		return (LEXER_ERROR);
-	new->content = ft_strdup_s(shell, l->buffer, MEM_TEMP);
-	if (!new->content)
-		return (LEXER_ERROR);
-	new->type = type;
-	new->quote_id = get_quote_id(l);
-	new->next = NULL;
+	l->space = false;
+	l->buffer = NULL;
 	if (!l->tokens)
 		l->tokens = new;
 	else
@@ -96,6 +109,5 @@ t_lexstate	add_token(t_mshell *shell, t_lexer *l, t_toktype type)
 			last = last->next;
 		last->next = new;
 	}
-	l->buffer = NULL;
 	return (l->state);
 }
