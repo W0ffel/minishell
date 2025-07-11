@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        ::::::::            */
-/*   parse_quotes.c                                     :+:    :+:            */
-/*                                                     +:+                    */
-/*   By: jbaetsen <jbaetsen@student.codam.nl>         +#+                     */
-/*                                                   +#+                      */
-/*   Created: 2025/07/02 16:01:39 by jbaetsen      #+#    #+#                 */
-/*   Updated: 2025/07/11 00:53:15 by jbaetsen      ########   odam.nl         */
+/*                                                        :::      ::::::::   */
+/*   parse_quotes.c                                     :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: rmhazres <rmhazres@student.codam.nl>       +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/07/02 16:01:39 by jbaetsen          #+#    #+#             */
+/*   Updated: 2025/07/11 11:33:08 by rmhazres         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,8 +44,10 @@ int	handle_arg_logic(t_mshell *sh, t_parser *p, t_command *cmd, t_token *tok)
 
 	content = tok->content;
 	last_arg_valid = (p->last_arg >= 0 && cmd->args && cmd->args[p->last_arg]);
+	if (p->last_arg == 0 && tok->type == TOK_ENV_VAR)
+		return (add_new_arg(sh, cmd, p, content));
 	if (tok->space_before || (cmd->args && tok->type == TOK_ASSIGN)
-		|| ft_strcmp(content, " "))
+		|| ft_strcmp(content, " ") == 0)
 		return (add_new_arg(sh, cmd, p, content));
 	if (tok->quote_id != -1 && tok->quote_id == p->last_quote_id)
 		return (concat_last_arg(sh, cmd, p, content));
