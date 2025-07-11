@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        ::::::::            */
-/*   state_handling.c                                   :+:    :+:            */
-/*                                                     +:+                    */
-/*   By: rmhazres <rmhazres@student.codam.nl>         +#+                     */
-/*                                                   +#+                      */
-/*   Created: 2025/05/06 12:59:46 by jbaetsen      #+#    #+#                 */
-/*   Updated: 2025/07/09 15:22:14 by jbaetsen      ########   odam.nl         */
+/*                                                        :::      ::::::::   */
+/*   state_handling.c                                   :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: rmhazres <rmhazres@student.codam.nl>       +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/05/06 12:59:46 by jbaetsen          #+#    #+#             */
+/*   Updated: 2025/07/11 17:12:04 by rmhazres         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -73,11 +73,12 @@ t_lexstate	d_quote_state(t_mshell *shell, t_lexer *l, char c)
 	return (append_char_to_buffer(shell, l, c));
 }
 
+//willem thinks something is wrong here
 t_lexstate	env_state(t_mshell *shell, t_lexer *l, char c)
 {
 	if (c == '?')
 		return (handle_exit_status(shell, l));
-	if (!ft_isalnum(c) && c != '_')
+	if (!ft_isalnum(c) && c != '_' && c != ' ') //willem add "c != ' '""
 		return (handle_invalid_env(shell, l, c));
 	if (!l->buffer && !ft_isalpha(c) && c != '_')
 	{

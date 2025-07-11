@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        ::::::::            */
-/*   lexer.c                                            :+:    :+:            */
-/*                                                     +:+                    */
-/*   By: rmhazres <rmhazres@student.codam.nl>         +#+                     */
-/*                                                   +#+                      */
-/*   Created: 2025/05/19 19:08:53 by jbaetsen      #+#    #+#                 */
-/*   Updated: 2025/07/09 17:25:01 by jbaetsen      ########   odam.nl         */
+/*                                                        :::      ::::::::   */
+/*   lexer.c                                            :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: rmhazres <rmhazres@student.codam.nl>       +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/05/19 19:08:53 by jbaetsen          #+#    #+#             */
+/*   Updated: 2025/07/11 17:01:39 by rmhazres         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,7 @@
 
 t_lexstate	handle_char(t_mshell *shell, t_lexer *l, char c)
 {
+	//printf("the state is %u and the char is %c \n", l->state, c);
 	if (l->state == LEXER_DEFAULT)
 		return (default_state(shell, l, c));
 	else if (l->state == LEXER_ASSIGN)
@@ -50,9 +51,12 @@ int	process_line_loop(t_mshell *shell, t_lexer *l)
 	while (l->input[l->index])
 	{
 		c = l->input[l->index];
+		//printf("first the state is %u and the char is %c \n", l->state, c);
+		if (l->state)
 		if ((c == ' ' || c == '\t') && !l->in_dquote
-			&& (l->state == LEXER_DEFAULT || l->state == LEXER_ENV))
+		&& (l->state == LEXER_DEFAULT))
 		{
+			printf("BAM the state is %u and the char is '%c' \n", l->state, c);
 			if (l->buffer && *l->buffer)
 				add_token(shell, l, find_token_type(l->buffer, l->state));
 			l->state = LEXER_DEFAULT;
@@ -60,7 +64,11 @@ int	process_line_loop(t_mshell *shell, t_lexer *l)
 			l->index++;
 			continue ;
 		}
-		l->state = handle_char(shell, l, c);
+		// if (c == '$' && l->input[l->index + 1] &&  l->input[l->index + 1] == ' ')
+		// 	l->state = LEXER_DEFAULT;
+		// else 
+			l->state = handle_char(shell, l, c);
+		printf("first after the state is %u and the char is '%c' \n", l->state, c);
 		if (l->state == LEXER_ERROR)
 			return (0);
 		l->index++;
@@ -80,6 +88,8 @@ t_token	*lexer(t_mshell *shell)
 	init_lexer(shell, l);
 	if (!process_line_loop(shell, l))
 		return (NULL);
+	printf("lexer %u\n",l->state);
+	printf("lexer inside  %s\n",l->buffer);
 	if (!finalize_tokens(shell, l))
 		return (NULL);
 	if (!validate_tokens(l))

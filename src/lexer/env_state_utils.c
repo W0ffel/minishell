@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        ::::::::            */
-/*   env_state_utils.c                                  :+:    :+:            */
-/*                                                     +:+                    */
-/*   By: jbaetsen <jbaetsen@student.codam.nl>         +#+                     */
-/*                                                   +#+                      */
-/*   Created: 2025/05/20 17:00:07 by jbaetsen      #+#    #+#                 */
-/*   Updated: 2025/07/09 17:23:34 by jbaetsen      ########   odam.nl         */
+/*                                                        :::      ::::::::   */
+/*   env_state_utils.c                                  :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: rmhazres <rmhazres@student.codam.nl>       +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/05/20 17:00:07 by jbaetsen          #+#    #+#             */
+/*   Updated: 2025/07/11 17:09:00 by rmhazres         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -84,7 +84,7 @@ t_lexstate	handle_empty_buffer_env(t_mshell *shell, t_lexer *l, char c)
 t_lexstate	handle_invalid_env(t_mshell *shell, t_lexer *l, char c)
 {
 	if (!l->buffer)
-		return (handle_empty_buffer_env(shell, l, c));
+		return (LEXER_ERROR);//handle_empty_buffer_env(shell, l, c));
 	if (c == '$' && !is_valid_env(l->buffer))
 		return (append_char_to_buffer(shell, l, c));
 	if (is_valid_env(l->buffer))

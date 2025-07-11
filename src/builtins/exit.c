@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        ::::::::            */
-/*   exit.c                                             :+:    :+:            */
-/*                                                     +:+                    */
-/*   By: rmhazres <rmhazres@student.codam.nl>         +#+                     */
-/*                                                   +#+                      */
-/*   Created: 2025/05/08 16:38:28 by rmhazres      #+#    #+#                 */
-/*   Updated: 2025/07/11 00:06:14 by jbaetsen      ########   odam.nl         */
+/*                                                        :::      ::::::::   */
+/*   exit.c                                             :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: rmhazres <rmhazres@student.codam.nl>       +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/05/08 16:38:28 by rmhazres          #+#    #+#             */
+/*   Updated: 2025/07/11 15:42:49 by rmhazres         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -79,6 +79,7 @@ int	builtin_exit(t_mshell *shell, char **args)
 	int			valid;
 	long long	status;
 
+	valid = 0;
 	if (args[1])
 		status = ft_atoll(args[1], &valid);
 	if (!valid)
@@ -94,8 +95,6 @@ int	builtin_exit(t_mshell *shell, char **args)
 		print_err("minishell", args[0], "too many arguments");
 		return (EXIT_FAILURE);
 	}
-	if (args[1])
-		status = ft_atoi(args[1]) & 0xFF;
 	else
 		status = shell->exit_status;
 	shell->exit_status = status;
