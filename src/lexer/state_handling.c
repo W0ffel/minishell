@@ -6,7 +6,7 @@
 /*   By: rmhazres <rmhazres@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2025/05/06 12:59:46 by jbaetsen      #+#    #+#                 */
-/*   Updated: 2025/07/08 12:38:42 by jbaetsen      ########   odam.nl         */
+/*   Updated: 2025/07/12 17:46:56 by jbaetsen      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -77,6 +77,15 @@ t_lexstate	env_state(t_mshell *shell, t_lexer *l, char c)
 {
 	if (c == '?')
 		return (handle_exit_status(shell, l));
+	if (!l->buffer && c == ' ' )
+	{
+		l->state = LEXER_DEFAULT;
+		if (append_char_to_buffer(shell, l, '$') == LEXER_ERROR)
+			return (LEXER_ERROR);
+		if (add_token(shell, l, TOK_WORD) == LEXER_ERROR)
+			return (LEXER_ERROR);
+		return (LEXER_DEFAULT);
+	}
 	if (!ft_isalnum(c) && c != '_')
 		return (handle_invalid_env(shell, l, c));
 	if (!l->buffer && !ft_isalpha(c) && c != '_')

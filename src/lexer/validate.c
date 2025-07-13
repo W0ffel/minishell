@@ -6,7 +6,7 @@
 /*   By: rmhazres <rmhazres@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2025/07/02 13:18:49 by jbaetsen      #+#    #+#                 */
-/*   Updated: 2025/07/08 12:33:37 by jbaetsen      ########   odam.nl         */
+/*   Updated: 2025/07/12 17:48:56 by jbaetsen      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@ int	handle_env_state(t_mshell *shell, t_lexer *l)
 		if (append_char_to_buffer(shell, l, '$') == LEXER_ERROR)
 			return (0);
 	}
-	else if (l->input[l->index] == '\0' && l->input[l->index - 1] == '$')
+	else if (l->input[l->index] == '\0' && l->input[l->index] == '$')
 	{
 		if (append_char_to_buffer(shell, l, '$') == LEXER_ERROR)
 			return (0);
