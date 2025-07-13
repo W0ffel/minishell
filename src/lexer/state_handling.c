@@ -6,7 +6,7 @@
 /*   By: rmhazres <rmhazres@student.codam.nl>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/06 12:59:46 by jbaetsen          #+#    #+#             */
-/*   Updated: 2025/07/11 17:12:04 by rmhazres         ###   ########.fr       */
+/*   Updated: 2025/07/13 16:19:04 by rmhazres         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -73,28 +73,40 @@ t_lexstate	d_quote_state(t_mshell *shell, t_lexer *l, char c)
 	return (append_char_to_buffer(shell, l, c));
 }
 
-//willem thinks something is wrong here
-t_lexstate	env_state(t_mshell *shell, t_lexer *l, char c)
+t_lexstate env_state(t_mshell *shell, t_lexer *l, char c)
 {
-	if (c == '?')
-		return (handle_exit_status(shell, l));
-	if (!ft_isalnum(c) && c != '_' && c != ' ') //willem add "c != ' '""
-		return (handle_invalid_env(shell, l, c));
-	if (!l->buffer && !ft_isalpha(c) && c != '_')
-	{
-		if (append_char_to_buffer(shell, l, '$') == LEXER_ERROR)
-			return (LEXER_ERROR);
-		if (append_char_to_buffer(shell, l, c) == LEXER_ERROR)
-			return (LEXER_ERROR);
-		return (LEXER_DEFAULT);
-	}
-	if (l->buffer && !is_valid_env(l->buffer))
-	{
-		if (add_token(shell, l, TOK_WORD) == LEXER_ERROR)
-			return (LEXER_ERROR);
-	}
-	return (append_char_to_buffer(shell, l, c));
+    if (c == '?')
+        return (handle_exit_status(shell, l));
+    if (c == ' ' || c == '\0' || (!ft_isalnum(c) && c != '_'))
+    {
+        if (!l->buffer)
+        {
+            if (set_buf_to_char(shell, l, '$') == LEXER_ERROR)
+                return (LEXER_ERROR);
+            if (add_token(shell, l, TOK_WORD) == LEXER_ERROR)
+                return (LEXER_ERROR);
+            l->buffer = NULL;
+            l->state = LEXER_DEFAULT;
+            if (c != ' ' && c != '\0')
+                return (handle_char(shell, l, c));
+            return (LEXER_DEFAULT);
+        }
+       if (!is_valid_env(l->buffer))
+        {
+            char *newbuf = ft_strjoin("$", l->buffer); // Prepend $
+            free(l->buffer);
+            l->buffer = newbuf;
+            if (add_token(shell, l, TOK_WORD) == LEXER_ERROR)
+                return (LEXER_ERROR);
+        l->buffer = NULL;
+        l->state = LEXER_DEFAULT;
+		}
+        if (c != ' ' && c != '\0')
+            return (handle_char(shell, l, c));
+    }
+    return (append_char_to_buffer(shell, l, c));
 }
+
 
 t_lexstate	redir_state(t_mshell *shell, t_lexer *l, char c)
 {

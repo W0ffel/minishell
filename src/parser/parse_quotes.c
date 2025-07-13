@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        ::::::::            */
-/*   parse_quotes.c                                     :+:    :+:            */
-/*                                                     +:+                    */
-/*   By: jbaetsen <jbaetsen@student.codam.nl>         +#+                     */
-/*                                                   +#+                      */
-/*   Created: 2025/07/02 16:01:39 by jbaetsen      #+#    #+#                 */
-/*   Updated: 2025/07/11 00:53:15 by jbaetsen      ########   odam.nl         */
+/*                                                        :::      ::::::::   */
+/*   parse_quotes.c                                     :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: rmhazres <rmhazres@student.codam.nl>       +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/07/02 16:01:39 by jbaetsen          #+#    #+#             */
+/*   Updated: 2025/07/13 15:46:06 by rmhazres         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ int	concat_last_arg(t_mshell *shell, t_command *cmd, t_parser *p, char *content)
 int	add_new_arg(t_mshell *shell, t_command *cmd, t_parser *p, char *content)
 {
 	int	result;
-
+	printf("content issss %s \n", content);
 	result = add_arg_to_cmd(shell, cmd, content);
 	if (result == 0)
 		return (0);
@@ -43,9 +43,10 @@ int	handle_arg_logic(t_mshell *sh, t_parser *p, t_command *cmd, t_token *tok)
 	int		last_arg_valid;
 
 	content = tok->content;
+
 	last_arg_valid = (p->last_arg >= 0 && cmd->args && cmd->args[p->last_arg]);
 	if (tok->space_before || (cmd->args && tok->type == TOK_ASSIGN)
-		|| ft_strcmp(content, " "))
+		|| ft_strcmp(content, " ") != 0)
 		return (add_new_arg(sh, cmd, p, content));
 	if (tok->quote_id != -1 && tok->quote_id == p->last_quote_id)
 		return (concat_last_arg(sh, cmd, p, content));

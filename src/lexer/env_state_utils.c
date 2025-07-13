@@ -6,7 +6,7 @@
 /*   By: rmhazres <rmhazres@student.codam.nl>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/20 17:00:07 by jbaetsen          #+#    #+#             */
-/*   Updated: 2025/07/11 17:09:00 by rmhazres         ###   ########.fr       */
+/*   Updated: 2025/07/13 15:34:08 by rmhazres         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -81,20 +81,33 @@ t_lexstate	handle_empty_buffer_env(t_mshell *shell, t_lexer *l, char c)
 	return (l->state);
 }
 
-t_lexstate	handle_invalid_env(t_mshell *shell, t_lexer *l, char c)
+t_lexstate handle_invalid_env(t_mshell *shell, t_lexer *l, char c)
 {
-	if (!l->buffer)
-		return (LEXER_ERROR);//handle_empty_buffer_env(shell, l, c));
-	if (c == '$' && !is_valid_env(l->buffer))
-		return (append_char_to_buffer(shell, l, c));
-	if (is_valid_env(l->buffer))
-	{
-		if (add_token(shell, l, TOK_ENV_VAR) == LEXER_ERROR)
-			return (LEXER_ERROR);
-	}
-	if (l->state == LEXER_QUOTED_ENV)
-		l->state = LEXER_DQUOTE;
-	else
-		l->state = LEXER_DEFAULT;
-	return (handle_char(shell, l, c));
+    if (!l->buffer)
+    {
+        if (set_buf_to_char(shell, l, '$') == LEXER_ERROR)
+            return (LEXER_ERROR);
+        if (add_token(shell, l, TOK_WORD) == LEXER_ERROR)
+            return (LEXER_ERROR);
+        l->buffer = NULL;
+        l->state = LEXER_DEFAULT;
+        return (handle_char(shell, l, c));
+    }
+    if (!is_valid_env(l->buffer))
+    {
+        if (add_token(shell, l, TOK_WORD) == LEXER_ERROR)
+            return (LEXER_ERROR);
+        l->buffer = NULL;
+    }
+    else
+    {
+        if (add_token(shell, l, TOK_ENV_VAR) == LEXER_ERROR)
+            return (LEXER_ERROR);
+        l->buffer = NULL;
+    }
+    if (l->state == LEXER_QUOTED_ENV)
+        l->state = LEXER_DQUOTE;
+    else
+        l->state = LEXER_DEFAULT;
+    return (handle_char(shell, l, c));
 }

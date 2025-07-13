@@ -6,7 +6,7 @@
 /*   By: rmhazres <rmhazres@student.codam.nl>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/06 12:42:53 by jbaetsen          #+#    #+#             */
-/*   Updated: 2025/07/08 13:09:50 by rmhazres         ###   ########.fr       */
+/*   Updated: 2025/07/13 14:29:57 by rmhazres         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,7 @@
 # include "typedefs.h"
 # include "utils.h"
 # include "builtins.h"
+# include <stdio.h>
 
 // function prototypes
 // lexer.c

@@ -6,7 +6,7 @@
 /*   By: rmhazres <rmhazres@student.codam.nl>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/19 19:08:53 by jbaetsen          #+#    #+#             */
-/*   Updated: 2025/07/11 17:01:39 by rmhazres         ###   ########.fr       */
+/*   Updated: 2025/07/13 16:20:06 by rmhazres         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 t_lexstate	handle_char(t_mshell *shell, t_lexer *l, char c)
 {
-	//printf("the state is %u and the char is %c \n", l->state, c);
+	printf("innn handle char ??? the state is %u and the char is %c \n", l->state, c);
 	if (l->state == LEXER_DEFAULT)
 		return (default_state(shell, l, c));
 	else if (l->state == LEXER_ASSIGN)
@@ -43,37 +43,32 @@ void	init_lexer(t_mshell *shell, t_lexer *l)
 	l->space = false;
 }
 
-int	process_line_loop(t_mshell *shell, t_lexer *l)
+int process_line_loop(t_mshell *shell, t_lexer *l)
 {
-	char	c;
+    char c;
+    size_t len = ft_strlen(l->input); // Add this
 
-	c = l->input[l->index];
-	while (l->input[l->index])
-	{
-		c = l->input[l->index];
-		//printf("first the state is %u and the char is %c \n", l->state, c);
-		if (l->state)
-		if ((c == ' ' || c == '\t') && !l->in_dquote
-		&& (l->state == LEXER_DEFAULT))
-		{
-			printf("BAM the state is %u and the char is '%c' \n", l->state, c);
-			if (l->buffer && *l->buffer)
-				add_token(shell, l, find_token_type(l->buffer, l->state));
-			l->state = LEXER_DEFAULT;
-			l->space = true;
-			l->index++;
-			continue ;
-		}
-		// if (c == '$' && l->input[l->index + 1] &&  l->input[l->index + 1] == ' ')
-		// 	l->state = LEXER_DEFAULT;
-		// else 
-			l->state = handle_char(shell, l, c);
-		printf("first after the state is %u and the char is '%c' \n", l->state, c);
-		if (l->state == LEXER_ERROR)
-			return (0);
-		l->index++;
-	}
-	return (1);
+    while (l->index <= len) // Change condition to process until end
+    {
+        c = l->input[l->index];
+        // ... existing space/tab handling ...
+
+        printf("*****just before handle char  %u and the char is %c \n", l->state, c);
+        if (c) // Only process non-null characters normally
+        {
+            l->state = handle_char(shell, l, c);
+            if (l->state == LEXER_ERROR)
+                return (0);
+        }
+        else // Handle \0 by forcing token finalization
+        {
+            if (l->buffer && *l->buffer)
+                add_token(shell, l, find_token_type(l->buffer, l->state));
+            break;
+        }
+        l->index++;
+    }
+    return (1);
 }
 
 t_token	*lexer(t_mshell *shell)
@@ -88,8 +83,8 @@ t_token	*lexer(t_mshell *shell)
 	init_lexer(shell, l);
 	if (!process_line_loop(shell, l))
 		return (NULL);
-	printf("lexer %u\n",l->state);
-	printf("lexer inside  %s\n",l->buffer);
+	// printf("lexer %u\n",l->state);
+	//  printf("lexer inside  %s\n",l->buffer);
 	if (!finalize_tokens(shell, l))
 		return (NULL);
 	if (!validate_tokens(l))

@@ -6,7 +6,7 @@
 /*   By: rmhazres <rmhazres@student.codam.nl>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/02 15:50:26 by jbaetsen          #+#    #+#             */
-/*   Updated: 2025/07/08 13:11:54 by rmhazres         ###   ########.fr       */
+/*   Updated: 2025/07/13 14:30:05 by rmhazres         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,8 @@
 # include "typedefs.h"
 # include "parsequotes.h"
 # include "utils.h"
+# include <stdio.h>
+
 
 // function prototypes
 // parser.c
