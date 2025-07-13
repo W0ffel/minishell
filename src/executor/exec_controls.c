@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   exec_controls.c                                    :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: rmhazres <rmhazres@student.codam.nl>       +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/05/24 12:20:51 by rmhazres          #+#    #+#             */
-/*   Updated: 2025/07/08 11:23:12 by rmhazres         ###   ########.fr       */
+/*                                                        ::::::::            */
+/*   exec_controls.c                                    :+:    :+:            */
+/*                                                     +:+                    */
+/*   By: rmhazres <rmhazres@student.codam.nl>         +#+                     */
+/*                                                   +#+                      */
+/*   Created: 2025/05/24 12:20:51 by rmhazres      #+#    #+#                 */
+/*   Updated: 2025/07/13 17:54:48 by jbaetsen      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,7 +60,7 @@ int	execute_cmd(t_mshell *shell)
 
 	init_context(&ctx);
 	cmd = shell->commands;
-	if (!cmd || !cmd->args || !cmd->args[0])
+	if (!cmd)
 		return (0);
 	if (is_single_builtin(cmd, &ctx))
 	{
