@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   exit.c                                             :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: rmhazres <rmhazres@student.codam.nl>       +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/05/08 16:38:28 by rmhazres          #+#    #+#             */
-/*   Updated: 2025/07/08 12:41:20 by rmhazres         ###   ########.fr       */
+/*                                                        ::::::::            */
+/*   exit.c                                             :+:    :+:            */
+/*                                                     +:+                    */
+/*   By: rmhazres <rmhazres@student.codam.nl>         +#+                     */
+/*                                                   +#+                      */
+/*   Created: 2025/05/08 16:38:28 by rmhazres      #+#    #+#                 */
+/*   Updated: 2025/07/13 22:37:13 by jbaetsen      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,12 +53,8 @@ int	builtin_exit(t_mshell *shell, char **args)
 	int	status;
 
 	status = parse_signed_exit_status(shell, args);
-	if (count_args(args) > 2 && is_valid_numeric(args[1]))
-	{
-		print_err("minishell", args[0], "too many arguments");
-		return (EXIT_FAILURE);
-	}
-	else if (count_args(args) == 2)
+	if (count_args(args) == 2
+		|| (count_args(args) > 2 && !is_valid_numeric(args[1])))
 	{
 		if (!is_valid_numeric(args[1]))
 		{
@@ -69,6 +65,11 @@ int	builtin_exit(t_mshell *shell, char **args)
 		}
 		else
 			status = ft_atoi(args[1]) & 0xFF;
+	}
+	else if (count_args(args) > 2 && is_valid_numeric(args[1]))
+	{
+		print_err("exit\nminishell", args[0], "too many arguments");
+		return (EXIT_FAILURE);
 	}
 	shell->exit_status = status;
 	shell->should_exit = true;

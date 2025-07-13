@@ -6,7 +6,7 @@
 /*   By: jbaetsen <jbaetsen@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2025/05/20 17:00:07 by jbaetsen      #+#    #+#                 */
-/*   Updated: 2025/07/08 12:42:42 by jbaetsen      ########   odam.nl         */
+/*   Updated: 2025/07/13 22:17:34 by jbaetsen      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,8 @@ int	is_valid_env(char *buffer)
 	int	i;
 
 	i = 0;
+	if (!buffer)
+		return (1);
 	if (!ft_isalpha(buffer[0]) && buffer[0] != '_')
 		return (0);
 	while (buffer[i])
@@ -85,13 +87,13 @@ t_lexstate	handle_invalid_env(t_mshell *shell, t_lexer *l, char c)
 {
 	if (!l->buffer)
 		return (handle_empty_buffer_env(shell, l, c));
-	if (c == '$' || l->input[l->index - 1] == '$')
-		return (append_char_to_buffer(shell, l, c));
 	if (is_valid_env(l->buffer))
 	{
 		if (add_token(shell, l, TOK_ENV_VAR) == LEXER_ERROR)
 			return (LEXER_ERROR);
 	}
+	else if (c == '$')
+		return (append_char_to_buffer(shell, l, c));
 	if (l->state == LEXER_QUOTED_ENV)
 		l->state = LEXER_DQUOTE;
 	else

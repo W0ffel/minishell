@@ -6,12 +6,11 @@
 /*   By: rmhazres <rmhazres@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2025/05/03 14:20:30 by rmhazres      #+#    #+#                 */
-/*   Updated: 2025/07/13 18:12:26 by jbaetsen      ########   odam.nl         */
+/*   Updated: 2025/07/13 21:56:02 by jbaetsen      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
-
 
 int	count_env(t_env *env)
 {
