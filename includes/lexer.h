@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   lexer.h                                            :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: rmhazres <rmhazres@student.codam.nl>       +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/05/06 12:42:53 by jbaetsen          #+#    #+#             */
-/*   Updated: 2025/07/08 12:49:37 by rmhazres         ###   ########.fr       */
+/*                                                        ::::::::            */
+/*   lexer.h                                            :+:    :+:            */
+/*                                                     +:+                    */
+/*   By: rmhazres <rmhazres@student.codam.nl>         +#+                     */
+/*                                                   +#+                      */
+/*   Created: 2025/05/06 12:42:53 by jbaetsen      #+#    #+#                 */
+/*   Updated: 2025/07/14 14:45:11 by jbaetsen      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,6 +67,6 @@ int			finalize_tokens(t_mshell *shell, t_lexer *l);
 // quotes_logic.c
 void		start_new_quote_group(t_lexer *l);
 void		end_quote_group(t_lexer *l);
-int			get_quote_id(t_lexer *l);
+int			get_arg_group(t_lexer *l);
 
 #endif /*LEXER_H*/

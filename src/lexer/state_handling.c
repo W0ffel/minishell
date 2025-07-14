@@ -6,7 +6,7 @@
 /*   By: rmhazres <rmhazres@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2025/05/06 12:59:46 by jbaetsen      #+#    #+#                 */
-/*   Updated: 2025/07/13 21:23:08 by jbaetsen      ########   odam.nl         */
+/*   Updated: 2025/07/14 15:32:03 by jbaetsen      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,12 @@
 t_lexstate	default_state(t_mshell *shell, t_lexer *l, char c)
 {
 	if (c == ' ' || c == '\t')
-		return (add_token(shell, l, TOK_WORD));
+	{
+		if (l->buffer && add_token(shell, l, TOK_WORD) == LEXER_ERROR)
+			return (LEXER_ERROR);
+		l->current_arg_group++;
+		return (LEXER_DEFAULT);
+	}
 	else if (c == '\'')
 		return (LEXER_SQUOTE);
 	else if (c == '\"')
@@ -32,7 +37,7 @@ t_lexstate	default_state(t_mshell *shell, t_lexer *l, char c)
 	else if (c == '=' && l->buffer)
 		return (handle_assign_state(shell, l, c));
 	else if (c == '$')
-		return (LEXER_ENV);
+		return (flush_set_state(shell, l, LEXER_ENV));
 	return (append_char_to_buffer(shell, l, c));
 }
 

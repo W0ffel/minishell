@@ -6,10 +6,10 @@ void	print_tokens(t_token *tokens)
 {
 	while (tokens)
 	{
-		ft_printf("Token: %s | type: %s | quote_group: %d\n",
+		ft_printf("Token: %s | type: %s | arg_group: %d\n",
 			(char *)tokens->content,
 			token_type_to_string(tokens->type),
-			tokens->quote_id);
+			tokens->arg_group);
 		tokens = tokens->next;
 	}
 }

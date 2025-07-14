@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   typedefs.h                                         :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: rmhazres <rmhazres@student.codam.nl>       +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/05/03 14:25:12 by rmhazres          #+#    #+#             */
-/*   Updated: 2025/07/08 10:28:02 by rmhazres         ###   ########.fr       */
+/*                                                        ::::::::            */
+/*   typedefs.h                                         :+:    :+:            */
+/*                                                     +:+                    */
+/*   By: rmhazres <rmhazres@student.codam.nl>         +#+                     */
+/*                                                   +#+                      */
+/*   Created: 2025/05/03 14:25:12 by rmhazres      #+#    #+#                 */
+/*   Updated: 2025/07/14 15:12:29 by jbaetsen      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -82,7 +82,7 @@ typedef struct s_token
 {
 	char				*content;
 	t_toktype			type;
-	int					quote_id;
+	int					arg_group;
 	struct s_token		*next;
 }	t_token;
 
@@ -115,7 +115,7 @@ typedef struct s_parser
 	t_env				*env;
 	char				*exit_value;
 	t_toktype			last_token_type;
-	int					last_quote_id;
+	int					last_arg_group;
 	int					last_arg;
 }	t_parser;
 
@@ -127,7 +127,7 @@ typedef struct s_lexer
 	size_t				index;
 	char				*input;
 	char				c;
-	int					current_quote_id;
+	int					current_arg_group;
 	bool				in_dquote;
 }	t_lexer;
 
