@@ -6,7 +6,7 @@
 /*   By: rmhazres <rmhazres@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2025/05/06 12:42:53 by jbaetsen      #+#    #+#                 */
-/*   Updated: 2025/07/14 14:45:11 by jbaetsen      ########   odam.nl         */
+/*   Updated: 2025/07/14 17:06:02 by jbaetsen      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,6 +51,7 @@ t_lexstate	handle_redir_in(t_mshell *shell, t_lexer *l);
 t_lexstate	handle_redir_out(t_mshell *shell, t_lexer *l);
 
 // env_state_utils.c
+t_lexstate	handle_dollar_space(t_mshell *shell, t_lexer *l);
 t_lexstate	handle_exit_status(t_mshell *shell, t_lexer *l);
 t_lexstate	handle_invalid_env(t_mshell *shell, t_lexer *l, char c);
 t_lexstate	handle_empty_buffer_env(t_mshell *shell, t_lexer *l, char c);

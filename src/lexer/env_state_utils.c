@@ -6,11 +6,22 @@
 /*   By: jbaetsen <jbaetsen@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2025/05/20 17:00:07 by jbaetsen      #+#    #+#                 */
-/*   Updated: 2025/07/13 22:17:34 by jbaetsen      ########   odam.nl         */
+/*   Updated: 2025/07/14 17:06:08 by jbaetsen      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "lexer.h"
+
+t_lexstate	handle_dollar_space(t_mshell *shell, t_lexer *l)
+{
+	l->state = LEXER_DEFAULT;
+	if (append_char_to_buffer(shell, l, '$') == LEXER_ERROR)
+		return (LEXER_ERROR);
+	if (add_token(shell, l, TOK_WORD) == LEXER_ERROR)
+		return (LEXER_ERROR);
+	l->current_arg_group++;
+	return (LEXER_DEFAULT);
+}
 
 int	is_valid_env(char *buffer)
 {

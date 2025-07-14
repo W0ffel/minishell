@@ -6,7 +6,7 @@
 /*   By: rmhazres <rmhazres@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2025/05/08 16:38:28 by rmhazres      #+#    #+#                 */
-/*   Updated: 2025/07/14 16:53:24 by jbaetsen      ########   odam.nl         */
+/*   Updated: 2025/07/14 17:01:18 by jbaetsen      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,10 @@ int	parse_sign(const char *str, int *sign)
 {
 	if (str[0] == '-' || str[0] == '+')
 	{
-		*sign = (str[0] == '-') ? -1 : 1;
+		if (str[0] == '-')
+			*sign = -1;
+		else
+			*sign = 1;
 		return (1);
 	}
 	*sign = 1;
@@ -25,18 +28,20 @@ int	parse_sign(const char *str, int *sign)
 
 int	convert_ll(const char *str, int sign, long long *res)
 {
-	int			i = 0;
-	long long	tmp = 0;
+	int			i;
+	long long	tmp;
+	int			digit;
 
+	i = 0;
+	tmp = 0;
 	while (str[i])
 	{
 		if (str[i] < '0' || str[i] > '9')
 			return (0);
-		int digit = str[i] - '0';
-
+		digit = str[i] - '0';
 		if (sign == 1 && tmp > (LLONG_MAX - digit) / 10)
 			return (0);
-		if (sign == -1 && -tmp < (LLONG_MIN + digit) / 10)
+		if (sign == -1 && (tmp * -1) < (LLONG_MIN + digit) / 10)
 			return (0);
 		tmp = tmp * 10 + digit;
 		i++;
@@ -55,7 +60,7 @@ int	is_valid_ll(const char *str, long long *out)
 	start = parse_sign(str, &sign);
 	if (!str[start])
 		return (0);
-	return convert_ll(str + start, sign, out);
+	return (convert_ll(str + start, sign, out));
 }
 
 int	builtin_exit(t_mshell *shell, char **args)
@@ -67,7 +72,7 @@ int	builtin_exit(t_mshell *shell, char **args)
 	{
 		if (!is_valid_ll(args[1], &val))
 		{
-			print_err("minishell: exit: ", args[1], ": numeric argument required");
+			print_err("mini: exit: ", args[1], ": numeric argument required");
 			shell->should_exit = true;
 			return (2);
 		}
