@@ -6,7 +6,7 @@
 /*   By: rmhazres <rmhazres@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2025/05/02 13:18:35 by jbaetsen      #+#    #+#                 */
-/*   Updated: 2025/07/13 17:44:57 by jbaetsen      ########   odam.nl         */
+/*   Updated: 2025/07/14 16:41:06 by jbaetsen      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,6 +23,7 @@
 # include <sys/wait.h>
 # include <errno.h>
 # include <stdbool.h>
+# include <limits.h>
 
 # include "signals.h"
 # include "libft.h"
