@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        ::::::::            */
-/*   env_utils.c                                        :+:    :+:            */
-/*                                                     +:+                    */
-/*   By: rmhazres <rmhazres@student.codam.nl>         +#+                     */
-/*                                                   +#+                      */
-/*   Created: 2025/05/03 16:39:02 by rmhazres      #+#    #+#                 */
-/*   Updated: 2025/07/13 18:13:33 by jbaetsen      ########   odam.nl         */
+/*                                                        :::      ::::::::   */
+/*   env_utils.c                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: rmhazres <rmhazres@student.codam.nl>       +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/05/03 16:39:02 by rmhazres          #+#    #+#             */
+/*   Updated: 2025/07/15 22:02:17 by rmhazres         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,7 +36,7 @@ void	env_print(t_mshell *shell)
 	temp = shell->env_list;
 	while (temp != NULL)
 	{
-		if (temp->key != NULL && temp->value != NULL && temp->value[0] != '\0')
+		if (temp->key != NULL && temp->value != NULL)
 		{
 			ft_putstr_fd(temp->key, STDOUT_FILENO);
 			ft_putstr_fd("=", STDOUT_FILENO);

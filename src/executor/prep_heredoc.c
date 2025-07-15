@@ -6,7 +6,7 @@
 /*   By: rmhazres <rmhazres@student.codam.nl>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/10 11:29:01 by rmhazres          #+#    #+#             */
-/*   Updated: 2025/07/15 11:46:28 by rmhazres         ###   ########.fr       */
+/*   Updated: 2025/07/15 22:25:04 by rmhazres         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,7 +38,7 @@ int	prep_heredoc(t_mshell *shell)
 		redir = cmd->infile;
 		while (redir)
 		{
-			if (redir->type == REDIR_HEREDOC)
+			// if (redir->type == REDIR_HEREDOC) rami suspect this line for uninitialised values jump
 				if (handle_single_heredoc(redir, &index, shell) != 0)
 					return (EXIT_FAILURE);
 			redir = redir->next;

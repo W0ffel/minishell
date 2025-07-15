@@ -6,7 +6,7 @@
 /*   By: rmhazres <rmhazres@student.codam.nl>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/06 13:57:38 by rmhazres          #+#    #+#             */
-/*   Updated: 2025/07/02 13:39:38 by rmhazres         ###   ########.fr       */
+/*   Updated: 2025/07/15 21:39:04 by rmhazres         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,16 +41,21 @@ char	**env_to_envp(t_mshell *shell)
 	i = 0;
 	while (temp)
 	{
-		joined = ft_strjoin(temp->key, "=");
-		if (!joined)
-			return (free_arr(envp), NULL);
-		envp[i] = ft_join_and_free(joined, temp->value);
-		if (!envp[i])
-			return (free_arr(envp), NULL);
+		if (temp->value)
+		{
+			joined = ft_strjoin(temp->key, "=");
+			if (!joined)
+				return (free_arr(envp), NULL);
+			envp[i] = ft_join_and_free(joined, temp->value);
+			if (!envp[i])
+				return (free_arr(envp), NULL);
+		}
+		else
+			envp[i] = temp->key;
 		i++;
 		temp = temp->next;
 	}
-	envp[i] = NULL;
+	free(envp[i]);
 	return (envp);
 }
 

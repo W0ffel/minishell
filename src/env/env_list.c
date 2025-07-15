@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        ::::::::            */
-/*   env_list.c                                         :+:    :+:            */
-/*                                                     +:+                    */
-/*   By: rmhazres <rmhazres@student.codam.nl>         +#+                     */
-/*                                                   +#+                      */
-/*   Created: 2025/05/03 14:20:30 by rmhazres      #+#    #+#                 */
-/*   Updated: 2025/07/13 21:56:02 by jbaetsen      ########   odam.nl         */
+/*                                                        :::      ::::::::   */
+/*   env_list.c                                         :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: rmhazres <rmhazres@student.codam.nl>       +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/05/03 14:20:30 by rmhazres          #+#    #+#             */
+/*   Updated: 2025/07/15 21:25:49 by rmhazres         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,7 +33,10 @@ int	env_add(t_mshell *shell, char *key, char *value)
 	if (!new_node)
 		return (EXIT_FAILURE);
 	new_node->key = key;
+	printf("key is %s \n", new_node->key);
 	new_node->value = value;
+	printf("value is %s \n", new_node->value);
+
 	new_node->next = NULL;
 	if (shell->env_list == NULL)
 	{
@@ -64,7 +67,7 @@ int	add_env_var(t_mshell *shell, char *env)
 	else
 	{
 		key = ft_strdup_s(shell, env, MEM_LONG);
-		value = ft_strdup_s(shell, "", MEM_LONG);
+		value = NULL;
 		if (!key)
 			return (EXIT_FAILURE);
 	}
