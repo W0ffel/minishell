@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   validate.c                                         :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: rmhazres <rmhazres@student.codam.nl>       +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/02 13:18:49 by jbaetsen          #+#    #+#             */
-/*   Updated: 2025/07/15 11:45:48 by rmhazres         ###   ########.fr       */
+/*                                                        ::::::::            */
+/*   validate.c                                         :+:    :+:            */
+/*                                                     +:+                    */
+/*   By: rmhazres <rmhazres@student.codam.nl>         +#+                     */
+/*                                                   +#+                      */
+/*   Created: 2025/07/02 13:18:49 by jbaetsen      #+#    #+#                 */
+/*   Updated: 2025/07/15 22:35:44 by jbaetsen      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,6 +41,8 @@ int	finalize_tokens(t_mshell *shell, t_lexer *l)
 		if (!handle_env_state(shell, l))
 			return (0);
 	}
+	else if (l->state == LEXER_ASSIGN)
+		l->current_arg_group++;
 	if (l->buffer)
 	{
 		type = find_token_type(l->buffer, l->state);

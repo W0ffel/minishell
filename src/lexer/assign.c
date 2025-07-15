@@ -6,7 +6,7 @@
 /*   By: jbaetsen <jbaetsen@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2025/06/30 11:34:59 by jbaetsen      #+#    #+#                 */
-/*   Updated: 2025/06/30 14:22:37 by jbaetsen      ########   odam.nl         */
+/*   Updated: 2025/07/15 22:34:53 by jbaetsen      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,6 +43,7 @@ t_lexstate	assign_state(t_mshell *shell, t_lexer *l, char c)
 		in_squote = false;
 		in_dquote = false;
 		l->state = LEXER_DEFAULT;
+		l->current_arg_group++;
 		return (add_token(shell, l, TOK_ASSIGN));
 	}
 	else
