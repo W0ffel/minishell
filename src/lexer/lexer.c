@@ -6,7 +6,7 @@
 /*   By: rmhazres <rmhazres@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2025/05/19 19:08:53 by jbaetsen      #+#    #+#                 */
-/*   Updated: 2025/07/15 23:18:46 by jbaetsen      ########   odam.nl         */
+/*   Updated: 2025/07/15 23:21:09 by jbaetsen      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,8 +16,6 @@ t_lexstate	handle_char(t_mshell *shell, t_lexer *l, char c)
 {
 	if (l->state == LEXER_DEFAULT || l->state == LEXER_ASSIGN)
 		return (default_state(shell, l, c));
-	// else if (l->state == LEXER_ASSIGN)
-	// 	return (assign_state(shell, l, c));
 	else if (l->state == LEXER_SQUOTE)
 		return (s_quote_state(shell, l, c));
 	else if (l->state == LEXER_DQUOTE)
