@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        ::::::::            */
-/*   validate.c                                         :+:    :+:            */
-/*                                                     +:+                    */
-/*   By: rmhazres <rmhazres@student.codam.nl>         +#+                     */
-/*                                                   +#+                      */
-/*   Created: 2025/07/02 13:18:49 by jbaetsen      #+#    #+#                 */
-/*   Updated: 2025/07/13 21:21:46 by jbaetsen      ########   odam.nl         */
+/*                                                        :::      ::::::::   */
+/*   validate.c                                         :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: rmhazres <rmhazres@student.codam.nl>       +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/07/02 13:18:49 by jbaetsen          #+#    #+#             */
+/*   Updated: 2025/07/15 11:45:48 by rmhazres         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@ int	handle_env_state(t_mshell *shell, t_lexer *l)
 		if (append_char_to_buffer(shell, l, '$') == LEXER_ERROR)
 			return (0);
 	}
-	else if (!l->input[l->index] == '\0' && l->input[l->index] == '$')
+	else if (!l->input[l->index] && l->input[l->index] == '$')
 	{
 		if (append_char_to_buffer(shell, l, '$') == LEXER_ERROR)
 			return (0);

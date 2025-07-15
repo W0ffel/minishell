@@ -6,7 +6,7 @@
 /*   By: rmhazres <rmhazres@student.codam.nl>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/01 14:23:28 by jbaetsen          #+#    #+#             */
-/*   Updated: 2025/07/08 12:44:55 by rmhazres         ###   ########.fr       */
+/*   Updated: 2025/07/15 09:54:18 by rmhazres         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,10 @@ void	run_shell(t_mshell *shell)
 		return ;
 	}
 	if (shell->commands)
+	{
 		execute_cmd(shell);
+		delete_all_heredoc_files(shell);
+	}
 }
 
 int	main(int argc, char **argv, char **envp)

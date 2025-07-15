@@ -1,12 +1,12 @@
 # **************************************************************************** #
 #                                                                              #
-#                                                         ::::::::             #
-#    Makefile                                           :+:    :+:             #
-#                                                      +:+                     #
-#    By: rmhazres <rmhazres@student.codam.nl>         +#+                      #
-#                                                    +#+                       #
-#    Created: 2025/05/01 14:17:31 by jbaetsen      #+#    #+#                  #
-#    Updated: 2025/07/13 17:45:41 by jbaetsen      ########   odam.nl          #
+#                                                         :::      ::::::::    #
+#    Makefile                                           :+:      :+:    :+:    #
+#                                                     +:+ +:+         +:+      #
+#    By: rmhazres <rmhazres@student.codam.nl>       +#+  +:+       +#+         #
+#                                                 +#+#+#+#+#+   +#+            #
+#    Created: 2025/05/01 14:17:31 by jbaetsen          #+#    #+#              #
+#    Updated: 2025/07/15 10:04:41 by rmhazres         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -58,7 +58,8 @@ SRC_EXECUTOR =  $(SRC_DIR)/executor/exec_controls.c \
 				$(SRC_DIR)/executor/exec.c\
 				$(SRC_DIR)/executor/exec_utils.c \
 				$(SRC_DIR)/executor/pipe.c\
-				$(SRC_DIR)/executor/heredoc.c
+				$(SRC_DIR)/executor/heredoc.c\
+				$(SRC_DIR)/executor/prep_heredoc.c
 
 SRC_BUILTINS = 	$(SRC_DIR)/builtins/pwd.c \
 				$(SRC_DIR)/builtins/cd.c \
@@ -93,7 +94,8 @@ SRC_PARSER = 	$(SRC_DIR)/parser/parser.c \
 				$(SRC_DIR)/parser/parser_redirs.c \
 				$(SRC_DIR)/parser/parser_redir_utils.c \
 				$(SRC_DIR)/parser/parser_init.c \
-				$(SRC_DIR)/parser/parse_quotes.c
+				$(SRC_DIR)/parser/parse_quotes.c \
+				$(SRC_DIR)/parser/parse_heredoc.c
 
 SRC = 	$(SRC_MAIN) $(SRC_SIGNALS) $(SRC_ENV) $(SRC_BUILTINS) \
 		$(SRC_UTILS) $(SRC_LEXER) $(SRC_PARSER) $(SRC_EXECUTOR) \

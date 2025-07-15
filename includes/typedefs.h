@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        ::::::::            */
-/*   typedefs.h                                         :+:    :+:            */
-/*                                                     +:+                    */
-/*   By: rmhazres <rmhazres@student.codam.nl>         +#+                     */
-/*                                                   +#+                      */
-/*   Created: 2025/05/03 14:25:12 by rmhazres      #+#    #+#                 */
-/*   Updated: 2025/07/14 15:12:29 by jbaetsen      ########   odam.nl         */
+/*                                                        :::      ::::::::   */
+/*   typedefs.h                                         :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: rmhazres <rmhazres@student.codam.nl>       +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/05/03 14:25:12 by rmhazres          #+#    #+#             */
+/*   Updated: 2025/07/15 11:46:48 by rmhazres         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,6 +64,23 @@ typedef enum e_mem_t
 	MEM_LONG
 }	t_mem_t;
 
+typedef enum e_redir
+{
+	REDIR_IN,
+	REDIR_OUT,
+	REDIR_APPEND,
+	REDIR_HEREDOC
+}	t_eredir;
+
+typedef struct s_redir
+{
+	char				*file;
+	char				*delimiter;
+	bool				append;
+	t_eredir			type;
+	struct s_redir		*next;
+}	t_redir;
+
 // structs
 typedef struct s_alloc
 {
@@ -85,13 +102,6 @@ typedef struct s_token
 	int					arg_group;
 	struct s_token		*next;
 }	t_token;
-
-typedef struct s_redir
-{
-	char				*file;
-	bool				append;
-	struct s_redir		*next;
-}	t_redir;
 
 typedef struct s_command
 {

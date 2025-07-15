@@ -6,7 +6,7 @@
 /*   By: rmhazres <rmhazres@student.codam.nl>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/06 11:22:37 by rmhazres          #+#    #+#             */
-/*   Updated: 2025/07/07 17:39:15 by rmhazres         ###   ########.fr       */
+/*   Updated: 2025/07/15 09:53:42 by rmhazres         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,6 +27,7 @@ void	free_env(t_env *node);
 void	ft_free(t_mshell *shell, t_mem_t type);
 void	*ft_malloc_s(t_mshell *shell, size_t size, t_mem_t type);
 void	free_arr(char **arr);
+void	delete_all_heredoc_files(t_mshell *shell);
 
 // str_utils.c
 char	*ft_strdup_s(t_mshell *shell, const char *src, t_mem_t type);
