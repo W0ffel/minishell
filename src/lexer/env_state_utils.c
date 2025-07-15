@@ -6,7 +6,7 @@
 /*   By: jbaetsen <jbaetsen@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2025/05/20 17:00:07 by jbaetsen      #+#    #+#                 */
-/*   Updated: 2025/07/14 17:06:08 by jbaetsen      ########   odam.nl         */
+/*   Updated: 2025/07/15 22:16:42 by jbaetsen      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,7 +46,7 @@ t_lexstate	handle_exit_status(t_mshell *shell, t_lexer *l)
 	char	*new_str;
 	char	*num;
 
-	num = ft_itoa(shell->exit_status);
+	num = ft_itoa_s(shell, shell->exit_status, MEM_TEMP);
 	if (!l->buffer)
 	{
 		l->buffer = ft_strdup_s(shell, num, MEM_TEMP);
