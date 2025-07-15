@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   run_builtin.c                                      :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: rmhazres <rmhazres@student.codam.nl>       +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/06/01 15:44:20 by rmhazres          #+#    #+#             */
-/*   Updated: 2025/06/30 16:13:03 by rmhazres         ###   ########.fr       */
+/*                                                        ::::::::            */
+/*   run_builtin.c                                      :+:    :+:            */
+/*                                                     +:+                    */
+/*   By: rmhazres <rmhazres@student.codam.nl>         +#+                     */
+/*                                                   +#+                      */
+/*   Created: 2025/06/01 15:44:20 by rmhazres      #+#    #+#                 */
+/*   Updated: 2025/07/13 17:54:54 by jbaetsen      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 int	is_builtin(t_command *cmd)
 {
-	if (!cmd)
+	if (!cmd || !cmd->args || !cmd->args[0])
 		return (0);
 	if (ft_strcmp(cmd->args[0], "cd") == 0)
 		return (1);

@@ -6,7 +6,7 @@
 /*   By: jbaetsen <jbaetsen@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2025/07/02 16:01:39 by jbaetsen      #+#    #+#                 */
-/*   Updated: 2025/07/07 17:19:27 by jbaetsen      ########   odam.nl         */
+/*   Updated: 2025/07/14 15:15:07 by jbaetsen      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,7 +42,7 @@ int	add_or_concat_arg(t_mshell *shell, t_parser *p)
 	t_command	*cmd;
 	t_token		*tok;
 	char		*content;
-	int			current_quote_id;
+	int			current_arg_id;
 	int			res;
 
 	cmd = p->current_cmd;
@@ -50,11 +50,12 @@ int	add_or_concat_arg(t_mshell *shell, t_parser *p)
 	if (!cmd || !tok)
 		return (0);
 	content = tok->content;
-	current_quote_id = tok->quote_id;
-	if (current_quote_id != -1 && current_quote_id == p->last_quote_id)
+	current_arg_id = tok->arg_group;
+	if (current_arg_id != -1 && current_arg_id == p->last_arg_group
+		&& p->last_arg >= 00 && cmd->args && cmd->args[p->last_arg])
 		return (concat_last_arg(shell, cmd, p, content));
 	res = add_new_arg(shell, cmd, p, content);
 	if (res == 1 && content && content[0] != '\0')
-		p->last_quote_id = current_quote_id;
+		p->last_arg_group = current_arg_id;
 	return (res);
 }

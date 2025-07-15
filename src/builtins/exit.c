@@ -1,75 +1,90 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   exit.c                                             :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: rmhazres <rmhazres@student.codam.nl>       +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/05/08 16:38:28 by rmhazres          #+#    #+#             */
-/*   Updated: 2025/07/08 12:41:20 by rmhazres         ###   ########.fr       */
+/*                                                        ::::::::            */
+/*   exit.c                                             :+:    :+:            */
+/*                                                     +:+                    */
+/*   By: rmhazres <rmhazres@student.codam.nl>         +#+                     */
+/*                                                   +#+                      */
+/*   Created: 2025/05/08 16:38:28 by rmhazres      #+#    #+#                 */
+/*   Updated: 2025/07/14 17:01:18 by jbaetsen      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
-int	is_digits_only(const char *str)
+int	parse_sign(const char *str, int *sign)
 {
-	int	i;
+	if (str[0] == '-' || str[0] == '+')
+	{
+		if (str[0] == '-')
+			*sign = -1;
+		else
+			*sign = 1;
+		return (1);
+	}
+	*sign = 1;
+	return (0);
+}
+
+int	convert_ll(const char *str, int sign, long long *res)
+{
+	int			i;
+	long long	tmp;
+	int			digit;
 
 	i = 0;
-	if (!str || !str[0])
-		return (0);
+	tmp = 0;
 	while (str[i])
 	{
 		if (str[i] < '0' || str[i] > '9')
 			return (0);
+		digit = str[i] - '0';
+		if (sign == 1 && tmp > (LLONG_MAX - digit) / 10)
+			return (0);
+		if (sign == -1 && (tmp * -1) < (LLONG_MIN + digit) / 10)
+			return (0);
+		tmp = tmp * 10 + digit;
 		i++;
 	}
+	*res = tmp * sign;
 	return (1);
 }
 
-int	parse_signed_exit_status(t_mshell *shell, char **args)
+int	is_valid_ll(const char *str, long long *out)
 {
-	if (count_args(args) > 2)
-	{
-		if (ft_strcmp(args[1], "+") == 0 || ft_strcmp(args[1], "-") == 0)
-		{
-			if (!is_digits_only(args[2]))
-			{
-				print_err("minishell: ", args[2], "numeric argument required");
-				exit_shell(shell, 2, true);
-			}
-			if (ft_strcmp(args[1], "-") == 0)
-				return (-ft_atoi(args[2]));
-			else
-				return (ft_atoi(args[2]));
-		}
-	}
-	return (0);
+	int		sign;
+	int		start;
+
+	if (!str || !str[0])
+		return (0);
+	start = parse_sign(str, &sign);
+	if (!str[start])
+		return (0);
+	return (convert_ll(str + start, sign, out));
 }
 
 int	builtin_exit(t_mshell *shell, char **args)
 {
-	int	status;
+	long long	val;
+	int			status;
 
-	status = parse_signed_exit_status(shell, args);
-	if (count_args(args) > 2 && is_valid_numeric(args[1]))
+	if (count_args(args) >= 2)
 	{
-		print_err("minishell", args[0], "too many arguments");
-		return (EXIT_FAILURE);
-	}
-	else if (count_args(args) == 2)
-	{
-		if (!is_valid_numeric(args[1]))
+		if (!is_valid_ll(args[1], &val))
 		{
-			print_err("minishell: exit", args[1], "numeric argument required");
-			status = 2;
+			print_err("mini: exit: ", args[1], ": numeric argument required");
 			shell->should_exit = true;
-			return (status);
+			return (2);
 		}
-		else
-			status = ft_atoi(args[1]) & 0xFF;
+		if (count_args(args) > 2)
+		{
+			print_err("exit\nminishell: ", args[0], ": too many arguments");
+			return (EXIT_FAILURE);
+		}
+		status = (int)(val & 0xFF);
 	}
+	else
+		status = shell->exit_status;
 	shell->exit_status = status;
 	shell->should_exit = true;
 	return (status);

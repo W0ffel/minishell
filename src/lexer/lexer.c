@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   lexer.c                                            :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: rmhazres <rmhazres@student.codam.nl>       +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/05/19 19:08:53 by jbaetsen          #+#    #+#             */
-/*   Updated: 2025/07/07 17:39:51 by rmhazres         ###   ########.fr       */
+/*                                                        ::::::::            */
+/*   lexer.c                                            :+:    :+:            */
+/*                                                     +:+                    */
+/*   By: rmhazres <rmhazres@student.codam.nl>         +#+                     */
+/*                                                   +#+                      */
+/*   Created: 2025/05/19 19:08:53 by jbaetsen      #+#    #+#                 */
+/*   Updated: 2025/07/14 14:57:53 by jbaetsen      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,7 +37,7 @@ void	init_lexer(t_mshell *shell, t_lexer *l)
 	l->state = LEXER_DEFAULT;
 	l->buffer = NULL;
 	l->tokens = NULL;
-	l->current_quote_id = 0;
+	l->current_arg_group = 0;
 	l->in_dquote = false;
 }
 

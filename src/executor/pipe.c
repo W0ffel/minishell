@@ -6,7 +6,7 @@
 /*   By: rmhazres <rmhazres@student.codam.nl>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/10 11:21:26 by rmhazres          #+#    #+#             */
-/*   Updated: 2025/07/07 18:26:29 by rmhazres         ###   ########.fr       */
+/*   Updated: 2025/07/15 11:28:14 by rmhazres         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,7 +57,7 @@ static pid_t	run_child(t_command *cmd, t_exec_ctx *ctx, t_mshell *shell)
 {
 	pid_t	pid;
 
-	if (!cmd || !cmd->args || !cmd->args[0])
+	if (!cmd)
 		return (ft_putstr_fd("minishell: empty command\n", STDERR_FILENO), -1);
 	pid = fork();
 	if (pid == -1)

@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   env_list.c                                         :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: rmhazres <rmhazres@student.codam.nl>       +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/05/03 14:20:30 by rmhazres          #+#    #+#             */
-/*   Updated: 2025/07/07 17:35:36 by rmhazres         ###   ########.fr       */
+/*                                                        ::::::::            */
+/*   env_list.c                                         :+:    :+:            */
+/*                                                     +:+                    */
+/*   By: rmhazres <rmhazres@student.codam.nl>         +#+                     */
+/*                                                   +#+                      */
+/*   Created: 2025/05/03 14:20:30 by rmhazres      #+#    #+#                 */
+/*   Updated: 2025/07/13 21:56:02 by jbaetsen      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,24 +47,37 @@ int	env_add(t_mshell *shell, char *key, char *value)
 	return (EXIT_SUCCESS);
 }
 
-int	init_env(t_mshell *shell, char **envp)
+int	add_env_var(t_mshell *shell, char *env)
 {
 	char	*key;
 	char	*value;
 	char	*equal;
 
-	while (*envp)
+	equal = ft_strchr(env, '=');
+	if (equal)
 	{
-		equal = ft_strchr(*envp, '=');
-		if (!equal)
-			return (EXIT_FAILURE);
-		key = ft_substr_s(shell, *envp, 0, equal - *envp);
+		key = ft_substr_s(shell, env, 0, equal - env);
 		value = ft_strdup_s(shell, equal + 1, MEM_LONG);
 		if (!key || !value)
 			return (EXIT_FAILURE);
-		if (env_add(shell, key, value) == EXIT_FAILURE)
+	}
+	else
+	{
+		key = ft_strdup_s(shell, env, MEM_LONG);
+		value = ft_strdup_s(shell, "", MEM_LONG);
+		if (!key)
+			return (EXIT_FAILURE);
+	}
+	return (env_add(shell, key, value));
+}
+
+int	init_env(t_mshell *shell, char **envp)
+{
+	while (*envp)
+	{
+		if (add_env_var(shell, *envp) == EXIT_FAILURE)
 			return (EXIT_FAILURE);
 		envp++;
 	}
-	return (0);
+	return (EXIT_SUCCESS);
 }

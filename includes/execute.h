@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        ::::::::            */
-/*   execute.h                                          :+:    :+:            */
-/*                                                     +:+                    */
-/*   By: rmhazres <rmhazres@student.codam.nl>         +#+                     */
-/*                                                   +#+                      */
-/*   Created: 2025/05/26 12:22:05 by rmhazres      #+#    #+#                 */
-/*   Updated: 2025/06/19 22:01:42 by jbaetsen      ########   odam.nl         */
+/*                                                        :::      ::::::::   */
+/*   execute.h                                          :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: rmhazres <rmhazres@student.codam.nl>       +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/05/26 12:22:05 by rmhazres          #+#    #+#             */
+/*   Updated: 2025/07/15 09:42:16 by rmhazres         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,8 +26,9 @@ int		is_executable(const char *path);
 int		execute_pipeline(t_command *cmd, t_mshell *shell, t_exec_ctx *ctx);
 
 //HEREDOC
-int		handle_heredoc(t_command *cmd, const char *filename);
-int		fork_heredoc(t_command *cmd, t_mshell *shell, int index);
+int		handle_heredoc(t_redir *redir, const char *filename);
+int		fork_heredoc(t_redir *redir, int index, t_mshell *shell);
 int		prep_heredoc(t_mshell *shell);
+char	*generate_heredoc_file(int index, t_mshell *shell);
 
 #endif

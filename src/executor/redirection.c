@@ -6,7 +6,7 @@
 /*   By: rmhazres <rmhazres@student.codam.nl>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/26 18:15:06 by rmhazres          #+#    #+#             */
-/*   Updated: 2025/07/07 14:09:17 by rmhazres         ###   ########.fr       */
+/*   Updated: 2025/07/15 11:10:48 by rmhazres         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,14 +69,14 @@ int	redir_out(t_command *cmd)
 
 int	handle_redir(t_command *cmd)
 {
-	if (cmd->infile)
-	{
-		if (redir_input(cmd) < 0)
-			return (-1);
-	}
 	if (cmd->outfile)
 	{
 		if (redir_out(cmd) < 0)
+			return (-1);
+	}
+	if (cmd->infile)
+	{
+		if (redir_input(cmd) < 0)
 			return (-1);
 	}
 	return (0);

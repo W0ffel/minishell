@@ -6,7 +6,7 @@
 /*   By: rmhazres <rmhazres@student.codam.nl>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/06 12:42:53 by jbaetsen          #+#    #+#             */
-/*   Updated: 2025/07/08 12:49:37 by rmhazres         ###   ########.fr       */
+/*   Updated: 2025/07/15 11:02:50 by rmhazres         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,6 +51,7 @@ t_lexstate	handle_redir_in(t_mshell *shell, t_lexer *l);
 t_lexstate	handle_redir_out(t_mshell *shell, t_lexer *l);
 
 // env_state_utils.c
+t_lexstate	handle_dollar_space(t_mshell *shell, t_lexer *l);
 t_lexstate	handle_exit_status(t_mshell *shell, t_lexer *l);
 t_lexstate	handle_invalid_env(t_mshell *shell, t_lexer *l, char c);
 t_lexstate	handle_empty_buffer_env(t_mshell *shell, t_lexer *l, char c);
@@ -67,6 +68,7 @@ int			finalize_tokens(t_mshell *shell, t_lexer *l);
 // quotes_logic.c
 void		start_new_quote_group(t_lexer *l);
 void		end_quote_group(t_lexer *l);
-int			get_quote_id(t_lexer *l);
+int			get_arg_group(t_lexer *l);
+int			handle_redirs_from_tokens(t_command *cmd, t_token *token_list);
 
 #endif /*LEXER_H*/
