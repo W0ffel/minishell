@@ -6,7 +6,7 @@
 #    By: w0ffel <w0ffel@student.codam.nl>             +#+                      #
 #                                                    +#+                       #
 #    Created: 2024/11/15 15:06:19 by w0ffel        #+#    #+#                  #
-#    Updated: 2025/07/08 13:14:18 by jbaetsen      ########   odam.nl          #
+#    Updated: 2025/06/24 16:39:56 by jbaetsen      ########   odam.nl          #
 #                                                                              #
 # **************************************************************************** #
 
@@ -47,7 +47,7 @@ $(NAME): $(OBJECTS)
 	@echo "$(GREEN)Compiled $@ $(RESET)"
 
 
-$(OBJ_DIR)/%.o: src/%.c | $(OBJ_DIR)
+$(OBJ_DIR)/%.o: $(SRC_DIR)/%.c | $(OBJ_DIR)
 	@$(CC) $(CFLAGS) -c $< -o $@
 	@echo "$(MAGENTA)Compiled $< $(RESET)"
 

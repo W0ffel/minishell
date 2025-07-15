@@ -6,7 +6,7 @@
 /*   By: rmhazres <rmhazres@student.codam.nl>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/06 12:42:53 by jbaetsen          #+#    #+#             */
-/*   Updated: 2025/07/08 13:09:50 by rmhazres         ###   ########.fr       */
+/*   Updated: 2025/07/15 11:02:50 by rmhazres         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,6 +41,7 @@ t_lexstate	check_quote_state(t_lexstate state);
 
 // token_utils.c
 t_lexstate	add_token(t_mshell *shell, t_lexer *l, t_toktype type);
+void		print_tokens(t_token *tokens);
 void		free_tokens(t_token *tokens);
 const char	*token_type_to_string(t_toktype type);
 t_toktype	find_token_type(const char *buffer, t_lexstate state);
@@ -50,6 +51,7 @@ t_lexstate	handle_redir_in(t_mshell *shell, t_lexer *l);
 t_lexstate	handle_redir_out(t_mshell *shell, t_lexer *l);
 
 // env_state_utils.c
+t_lexstate	handle_dollar_space(t_mshell *shell, t_lexer *l);
 t_lexstate	handle_exit_status(t_mshell *shell, t_lexer *l);
 t_lexstate	handle_invalid_env(t_mshell *shell, t_lexer *l, char c);
 t_lexstate	handle_empty_buffer_env(t_mshell *shell, t_lexer *l, char c);
@@ -66,6 +68,7 @@ int			finalize_tokens(t_mshell *shell, t_lexer *l);
 // quotes_logic.c
 void		start_new_quote_group(t_lexer *l);
 void		end_quote_group(t_lexer *l);
-int			get_quote_id(t_lexer *l);
+int			get_arg_group(t_lexer *l);
+int			handle_redirs_from_tokens(t_command *cmd, t_token *token_list);
 
 #endif /*LEXER_H*/

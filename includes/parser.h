@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   parser.h                                           :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: rmhazres <rmhazres@student.codam.nl>       +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/05/02 15:50:26 by jbaetsen          #+#    #+#             */
-/*   Updated: 2025/07/08 13:11:54 by rmhazres         ###   ########.fr       */
+/*                                                        ::::::::            */
+/*   parser.h                                           :+:    :+:            */
+/*                                                     +:+                    */
+/*   By: rmhazres <rmhazres@student.codam.nl>         +#+                     */
+/*                                                   +#+                      */
+/*   Created: 2025/05/02 15:50:26 by jbaetsen      #+#    #+#                 */
+/*   Updated: 2025/07/08 11:29:31 by jbaetsen      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,6 +21,7 @@
 // function prototypes
 // parser.c
 t_command		*parser(t_mshell *shell);
+t_parser_state	parse_start(t_mshell *shell, t_parser *p);
 t_parser_state	parse_word(t_mshell *shell, t_parser *p);
 t_parser_state	parse_pipe(t_mshell *shell, t_parser *p);
 

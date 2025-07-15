@@ -6,7 +6,7 @@
 /*   By: rmhazres <rmhazres@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2025/05/16 11:06:31 by rmhazres      #+#    #+#                 */
-/*   Updated: 2025/07/10 13:58:12 by jbaetsen      ########   odam.nl         */
+/*   Updated: 2025/07/07 17:25:14 by jbaetsen      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,27 +41,5 @@ int	is_valid_numeric(char *str)
 			return (0);
 		i++;
 	}
-	return (1);
-}
-
-int	convert_digits(char *str, int sign, long long *result)
-{
-	int			i;
-	int			digit;
-	long long	res;
-
-	i = 0;
-	res = 0;
-	while (str[i])
-	{
-		digit = str[i] - '0';
-		if (sign == 1 && res > (LLONG_MAX - digit) / 10)
-			return (0);
-		if (sign == -1 && res > (LLONG_MIN - digit) / 10)
-			return (0);
-		res = res * 10 + digit;
-		i++;
-	}
-	*result = res * sign;
 	return (1);
 }

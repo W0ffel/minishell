@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        ::::::::            */
-/*   typedefs.h                                         :+:    :+:            */
-/*                                                     +:+                    */
-/*   By: rmhazres <rmhazres@student.codam.nl>         +#+                     */
-/*                                                   +#+                      */
-/*   Created: 2025/05/03 14:25:12 by rmhazres      #+#    #+#                 */
-/*   Updated: 2025/07/11 00:09:08 by jbaetsen      ########   odam.nl         */
+/*                                                        :::      ::::::::   */
+/*   typedefs.h                                         :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: rmhazres <rmhazres@student.codam.nl>       +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/05/03 14:25:12 by rmhazres          #+#    #+#             */
+/*   Updated: 2025/07/15 11:46:48 by rmhazres         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,14 +34,6 @@ typedef enum e_lexstate
 	LEXER_INVALID,
 	LEXER_ERROR
 }	t_lexstate;
-
-typedef enum e_redir
-{
-	REDIR_IN,
-	REDIR_OUT,
-	REDIR_APPEND,
-	REDIR_HEREDOC
-}	t_eredir;
 
 typedef enum e_parse_state
 {
@@ -72,6 +64,23 @@ typedef enum e_mem_t
 	MEM_LONG
 }	t_mem_t;
 
+typedef enum e_redir
+{
+	REDIR_IN,
+	REDIR_OUT,
+	REDIR_APPEND,
+	REDIR_HEREDOC
+}	t_eredir;
+
+typedef struct s_redir
+{
+	char				*file;
+	char				*delimiter;
+	bool				append;
+	t_eredir			type;
+	struct s_redir		*next;
+}	t_redir;
+
 // structs
 typedef struct s_alloc
 {
@@ -90,19 +99,9 @@ typedef struct s_token
 {
 	char				*content;
 	t_toktype			type;
-	int					quote_id;
-	bool				space_before;
+	int					arg_group;
 	struct s_token		*next;
 }	t_token;
-
-typedef struct s_redir
-{
-	char				*file;
-	char				*delimiter;
-	bool				append;
-	t_eredir			type;
-	struct s_redir		*next;
-}	t_redir;
 
 typedef struct s_command
 {
@@ -125,7 +124,8 @@ typedef struct s_parser
 	t_parser_state		state;
 	t_env				*env;
 	char				*exit_value;
-	int					last_quote_id;
+	t_toktype			last_token_type;
+	int					last_arg_group;
 	int					last_arg;
 }	t_parser;
 
@@ -137,9 +137,8 @@ typedef struct s_lexer
 	size_t				index;
 	char				*input;
 	char				c;
-	int					current_quote_id;
+	int					current_arg_group;
 	bool				in_dquote;
-	bool				space;
 }	t_lexer;
 
 typedef struct s_exec_ctx
