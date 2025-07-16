@@ -6,7 +6,7 @@
 /*   By: rmhazres <rmhazres@student.codam.nl>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/06 13:57:38 by rmhazres          #+#    #+#             */
-/*   Updated: 2025/07/15 21:39:04 by rmhazres         ###   ########.fr       */
+/*   Updated: 2025/07/16 11:16:49 by rmhazres         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,10 +25,28 @@ int	is_executable(const char *path)
 	return (1);
 }
 
+static char	*env_to_string(t_mshell *shell, t_env *node)
+{
+	char	*joined;
+	char	*result;
+
+	if (!node || !node->key)
+		return (NULL);
+	if (node->value)
+	{
+		joined = ft_strjoin_s(node->key, "=", shell, MEM_TEMP);
+		if (!joined)
+			return (NULL);
+		result = ft_strjoin_s(joined, node->value, shell, MEM_LONG);
+	}
+	else
+		result = ft_strdup_s(shell, node->key, MEM_LONG);
+	return (result);
+}
+
 char	**env_to_envp(t_mshell *shell)
 {
 	t_env	*temp;
-	char	*joined;
 	int		count;
 	int		i;
 	char	**envp;
@@ -41,21 +59,13 @@ char	**env_to_envp(t_mshell *shell)
 	i = 0;
 	while (temp)
 	{
-		if (temp->value)
-		{
-			joined = ft_strjoin(temp->key, "=");
-			if (!joined)
-				return (free_arr(envp), NULL);
-			envp[i] = ft_join_and_free(joined, temp->value);
-			if (!envp[i])
-				return (free_arr(envp), NULL);
-		}
-		else
-			envp[i] = temp->key;
+		envp[i] = env_to_string(shell, temp);
+		if (!envp[i])
+			return (free_arr(envp), NULL);
 		i++;
 		temp = temp->next;
 	}
-	free(envp[i]);
+	envp[i] = NULL;
 	return (envp);
 }
 

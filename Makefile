@@ -6,7 +6,7 @@
 #    By: rmhazres <rmhazres@student.codam.nl>       +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/05/01 14:17:31 by jbaetsen          #+#    #+#              #
-#    Updated: 2025/07/15 20:58:13 by rmhazres         ###   ########.fr        #
+#    Updated: 2025/07/16 09:45:03 by rmhazres         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -27,18 +27,6 @@ RESET='\033[0m'
 CC = cc
 CFLAGS = -Wall -Wextra -Werror -Iincludes
 LIBFT_FLAGS = -L./libraries -lft
-
-UNAME := $(shell uname)
-
-#ifeq ($(UNAME), Linux)
-#    CFLAGS += -fsanitize=address
-#endif
-#
-ifeq ($(UNAME), Darwin)  # macOS
-   # Homebrew path for GNU readline on macOS
-   CFLAGS  += -I/opt/homebrew/opt/readline/include
-   LDFLAGS += -L/opt/homebrew/opt/readline/lib
-endif
 
 # ===================== #
 #      Directories      #

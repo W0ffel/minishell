@@ -6,7 +6,7 @@
 /*   By: rmhazres <rmhazres@student.codam.nl>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/04 12:23:04 by rmhazres          #+#    #+#             */
-/*   Updated: 2025/07/08 10:05:01 by rmhazres         ###   ########.fr       */
+/*   Updated: 2025/07/16 10:44:09 by rmhazres         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -77,7 +77,7 @@ int	check_exec(t_command *cmd, t_mshell *shell)
 	char	**envp;
 	int		ret;
 
-	if (!cmd || !cmd->args[0] || ft_strlen(cmd->args[0]) == 0)
+	if (!cmd || !cmd->args || !cmd->args[0] || ft_strlen(cmd->args[0]) == 0)
 		return (0);
 	envp = env_to_envp(shell);
 	if (!envp)
