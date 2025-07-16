@@ -6,7 +6,7 @@
 /*   By: rmhazres <rmhazres@student.codam.nl>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/03 14:20:30 by rmhazres          #+#    #+#             */
-/*   Updated: 2025/07/16 11:26:45 by rmhazres         ###   ########.fr       */
+/*   Updated: 2025/07/16 11:35:01 by rmhazres         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,14 +48,11 @@ int	env_add(t_mshell *shell, char *key, char *value)
 }
 
 int	add_env_var(t_mshell *shell, char *env)
-int	add_env_var(t_mshell *shell, char *env)
 {
 	char	*key;
 	char	*value;
 	char	*equal;
 
-	equal = ft_strchr(env, '=');
-	if (equal)
 	equal = ft_strchr(env, '=');
 	if (equal)
 	{

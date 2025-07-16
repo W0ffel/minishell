@@ -6,7 +6,7 @@
 /*   By: rmhazres <rmhazres@student.codam.nl>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/02 15:47:17 by jbaetsen          #+#    #+#             */
-/*   Updated: 2025/07/16 11:30:37 by rmhazres         ###   ########.fr       */
+/*   Updated: 2025/07/16 11:33:47 by rmhazres         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -84,11 +84,9 @@ void	process_input(t_mshell *shell)
 		return ;
 	if (shell->tokens)
 	{
-		print_tokens(shell->tokens);
 		shell->commands = parser(shell);
 		if (!shell->commands)
 			return ;
-		print_command(shell->commands);
 	}
 }
 
