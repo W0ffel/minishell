@@ -6,7 +6,7 @@
 /*   By: rmhazres <rmhazres@student.codam.nl>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/03 14:20:30 by rmhazres          #+#    #+#             */
-/*   Updated: 2025/07/16 09:46:45 by rmhazres         ###   ########.fr       */
+/*   Updated: 2025/07/16 11:26:45 by rmhazres         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,6 +48,7 @@ int	env_add(t_mshell *shell, char *key, char *value)
 }
 
 int	add_env_var(t_mshell *shell, char *env)
+int	add_env_var(t_mshell *shell, char *env)
 {
 	char	*key;
 	char	*value;
@@ -55,7 +56,10 @@ int	add_env_var(t_mshell *shell, char *env)
 
 	equal = ft_strchr(env, '=');
 	if (equal)
+	equal = ft_strchr(env, '=');
+	if (equal)
 	{
+		key = ft_substr_s(shell, env, 0, equal - env);
 		key = ft_substr_s(shell, env, 0, equal - env);
 		value = ft_strdup_s(shell, equal + 1, MEM_LONG);
 		if (!key || !value)
@@ -79,5 +83,6 @@ int	init_env(t_mshell *shell, char **envp)
 			return (EXIT_FAILURE);
 		envp++;
 	}
+	return (EXIT_SUCCESS);
 	return (EXIT_SUCCESS);
 }

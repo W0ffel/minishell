@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        ::::::::            */
-/*   lexer.c                                            :+:    :+:            */
-/*                                                     +:+                    */
-/*   By: rmhazres <rmhazres@student.codam.nl>         +#+                     */
-/*                                                   +#+                      */
-/*   Created: 2025/05/19 19:08:53 by jbaetsen      #+#    #+#                 */
-/*   Updated: 2025/07/14 14:57:53 by jbaetsen      ########   odam.nl         */
+/*                                                        :::      ::::::::   */
+/*   lexer.c                                            :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: rmhazres <rmhazres@student.codam.nl>       +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/05/19 19:08:53 by jbaetsen          #+#    #+#             */
+/*   Updated: 2025/07/16 11:29:00 by rmhazres         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,10 +14,8 @@
 
 t_lexstate	handle_char(t_mshell *shell, t_lexer *l, char c)
 {
-	if (l->state == LEXER_DEFAULT)
+	if (l->state == LEXER_DEFAULT || l->state == LEXER_ASSIGN)
 		return (default_state(shell, l, c));
-	else if (l->state == LEXER_ASSIGN)
-		return (assign_state(shell, l, c));
 	else if (l->state == LEXER_SQUOTE)
 		return (s_quote_state(shell, l, c));
 	else if (l->state == LEXER_DQUOTE)
