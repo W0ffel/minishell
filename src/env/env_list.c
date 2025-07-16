@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        ::::::::            */
-/*   env_list.c                                         :+:    :+:            */
-/*                                                     +:+                    */
-/*   By: rmhazres <rmhazres@student.codam.nl>         +#+                     */
-/*                                                   +#+                      */
-/*   Created: 2025/05/03 14:20:30 by rmhazres      #+#    #+#                 */
-/*   Updated: 2025/07/13 21:56:02 by jbaetsen      ########   odam.nl         */
+/*                                                        :::      ::::::::   */
+/*   env_list.c                                         :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: rmhazres <rmhazres@student.codam.nl>       +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/05/03 14:20:30 by rmhazres          #+#    #+#             */
+/*   Updated: 2025/07/16 11:35:01 by rmhazres         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,6 +57,7 @@ int	add_env_var(t_mshell *shell, char *env)
 	if (equal)
 	{
 		key = ft_substr_s(shell, env, 0, equal - env);
+		key = ft_substr_s(shell, env, 0, equal - env);
 		value = ft_strdup_s(shell, equal + 1, MEM_LONG);
 		if (!key || !value)
 			return (EXIT_FAILURE);
@@ -64,7 +65,7 @@ int	add_env_var(t_mshell *shell, char *env)
 	else
 	{
 		key = ft_strdup_s(shell, env, MEM_LONG);
-		value = ft_strdup_s(shell, "", MEM_LONG);
+		value = NULL;
 		if (!key)
 			return (EXIT_FAILURE);
 	}
@@ -79,5 +80,6 @@ int	init_env(t_mshell *shell, char **envp)
 			return (EXIT_FAILURE);
 		envp++;
 	}
+	return (EXIT_SUCCESS);
 	return (EXIT_SUCCESS);
 }

@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        ::::::::            */
-/*   minishell.h                                        :+:    :+:            */
-/*                                                     +:+                    */
-/*   By: rmhazres <rmhazres@student.codam.nl>         +#+                     */
-/*                                                   +#+                      */
-/*   Created: 2025/05/02 13:18:35 by jbaetsen      #+#    #+#                 */
-/*   Updated: 2025/07/14 16:41:06 by jbaetsen      ########   odam.nl         */
+/*                                                        :::      ::::::::   */
+/*   minishell.h                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: rmhazres <rmhazres@student.codam.nl>       +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/05/02 13:18:35 by jbaetsen          #+#    #+#             */
+/*   Updated: 2025/07/16 11:33:52 by rmhazres         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,6 +38,5 @@
 // function prototypes
 int		run_builtin(t_command *cmd, t_mshell *shell);
 void	print_command(t_command *cmd);
-void	print_tokens(t_token *tokens);
 
 #endif

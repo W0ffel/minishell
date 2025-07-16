@@ -6,7 +6,7 @@
 /*   By: rmhazres <rmhazres@student.codam.nl>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/04 22:42:46 by jbaetsen          #+#    #+#             */
-/*   Updated: 2025/07/15 10:03:51 by rmhazres         ###   ########.fr       */
+/*   Updated: 2025/07/16 11:29:58 by rmhazres         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,6 +23,7 @@ void	add_infile(t_mshell *shell, t_command *cmd, char *file)
 	node->file = ft_strdup_s(shell, file, MEM_TEMP);
 	if (!node->file)
 		return ;
+	node->type = REDIR_IN;
 	node->append = false;
 	node->next = NULL;
 	if (!cmd->infile)
